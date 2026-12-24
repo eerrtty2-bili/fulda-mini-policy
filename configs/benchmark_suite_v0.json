@@ -1,0 +1,20 @@
+{
+  "name": "benchmark_suite_v0_frozen",
+  "description": "冻结基准：基线脚本对局组合与固定种子集。任何新模型都先在这套清单上评测，报告附 game_commit 与 rules_hash。",
+  "agents": {
+    "balanced_s0": "script:0",
+    "aggressive_s1": "script:1",
+    "defensive_s2": "script:2",
+    "builtin_native": "builtin"
+  },
+  "num_envs": 8,
+  "rounds": 4,
+  "max_seconds": 3600,
+  "decision_seconds": 60,
+  "scenarios": [
+    "mass-corridor",
+    "corridor"
+  ],
+  "seed_base": 20261224,
+  "report_path": "runs/eval/suite_v0_report.json"
+}

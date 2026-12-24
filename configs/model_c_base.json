@@ -1,0 +1,19 @@
+{
+  "unit_feat_dim": 28,
+  "slot_feat_dim": 16,
+  "obj_feat_dim": 12,
+  "num_commands": 6,
+  "grid_w": 64,
+  "grid_h": 64,
+  "hidden_size": 192,
+  "unit_dim": 64,
+  "num_summary_tokens": 16,
+  "routed_k": 512,
+  "num_layers": 3,
+  "num_heads": 6,
+  "num_kv_heads": 2,
+  "recurrent_type": "delta",
+  "recurrent_heads": 2,
+  "delta_key_dim": 32,
+  "delta_value_dim": 32
+}

@@ -1,0 +1,15 @@
+{
+  "id": "highlands",
+  "name": "北岭回响",
+  "brief": "守住北岭台地，清理东钟丘陵，再打通南河通道。",
+  "turns": 11,
+  "reserve": 4,
+  "sectors": [
+    { "code": "A", "name": "北岭台地", "x": 66, "y": 59, "radius": 8, "initialControl": 62, "pressure": 11, "objective": "defend", "formation": "北岭旅", "command": "N0", "town": "north",
+      "opponent": { "name": "北湾步兵团", "grade": "团", "symbol": "infantry", "x": 86, "y": 57 } },
+    { "code": "B", "name": "东钟丘陵", "x": 148, "y": 93, "radius": 9, "initialControl": 19, "pressure": 12, "objective": "attack", "formation": "东湾团", "command": "ES0", "friendlySymbol": "armor", "town": "east",
+      "opponent": { "name": "石河装甲旅", "grade": "旅", "symbol": "armor", "x": 164, "y": 109 } },
+    { "code": "C", "name": "南河通道", "x": 103, "y": 137, "radius": 7, "initialControl": 33, "pressure": 10, "objective": "breakthrough", "formation": "南河团", "command": "S0", "town": "ford",
+      "opponent": { "name": "青岭指挥所", "grade": "营", "symbol": "headquarters", "x": 126, "y": 148 } }
+  ]
+}

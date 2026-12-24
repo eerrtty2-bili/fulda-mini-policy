@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>SilentCorridor</AssemblyName>
+    <Version>0.30.0-preview.14</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="launcher/**/*.cs" />
+    <Content Include="Assets/world.png;Assets/region.png;Assets/central-europe-atlas.jpg;Assets/terrain-overview.jpg;Assets/europe-map.jpg;Assets/europe-terrain.jpg;Assets/world-terrain.jpg"
+             Link="数据/地图/底图/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="Assets/terrain-?-?.jpg"
+             Link="数据/地图/细节瓦片/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="Assets/height-?-?.bin.gz"
+             Link="数据/地图/高程/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="Data/central-europe.json"
+             Link="数据/规则/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="Scenarios/*.json"
+             Link="数据/剧本/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

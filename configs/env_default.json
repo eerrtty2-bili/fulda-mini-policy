@@ -1,0 +1,29 @@
+{
+  "mode": "scenario",
+  "scenarioId": "mass-corridor",
+  "seed": 0,
+  "decisionSeconds": 60,
+  "maxSeconds": 3600,
+  "winHoldSeconds": 90,
+  "teacherStyles": [
+    0,
+    1
+  ],
+  "builtinSides": [
+    false,
+    false
+  ],
+  "reward": {
+    "objective": 1.0,
+    "casualty": 0.2,
+    "terminal": 10.0
+  },
+  "grid": {
+    "xMin": 40,
+    "xMax": 195,
+    "yMin": 15,
+    "yMax": 190,
+    "w": 64,
+    "h": 64
+  }
+}

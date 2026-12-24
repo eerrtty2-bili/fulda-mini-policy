@@ -1,0 +1,152 @@
+{
+  "method": "Discrete objective-pointer BC (single coherent teacher script:0)",
+  "final": {
+    "best_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v1_pointer\\round_2\\train\\ckpt_last.pt",
+    "parameter_report": {
+      "total_with_value": 3898635,
+      "deploy_actor_no_value": 3880010,
+      "trunk_and_frontend_params": 3860130,
+      "action_head_params": 19880,
+      "value_head_params": 18625
+    },
+    "selection_val": {
+      "cmd_acc": 0.9983,
+      "majority_cmd_frac": 0.9852,
+      "pos_cmd_acc": 1.0,
+      "pos_target_err_km": 82.439,
+      "obj_pick_acc": 1.0
+    },
+    "selection_closed_overall": {
+      "games": 16,
+      "wins": 10,
+      "draws": 0,
+      "losses": 6,
+      "win_rate": 0.625,
+      "score_rate": 0.625
+    },
+    "selection_judge": {
+      "usable": false,
+      "checks": {
+        "val_cmd_acc": true,
+        "val_obj_pick_acc": true,
+        "vs_script0_score_rate": true,
+        "vs_script1_score_rate": true,
+        "active_command_mix": false
+      }
+    },
+    "confirmation_val": {
+      "cmd_acc": 0.9983,
+      "majority_cmd_frac": 0.9852,
+      "pos_cmd_acc": 1.0,
+      "pos_target_err_km": 82.439,
+      "obj_pick_acc": 1.0
+    },
+    "confirmation_closed_overall": {
+      "games": 24,
+      "wins": 13,
+      "draws": 0,
+      "losses": 11,
+      "win_rate": 0.5417,
+      "score_rate": 0.5417
+    },
+    "confirmation_closed_per_opponent": {
+      "script:0": {
+        "games": 8,
+        "wins": 3,
+        "draws": 0,
+        "losses": 5,
+        "win_rate": 0.375,
+        "non_loss_rate": 0.375,
+        "score_rate": 0.375,
+        "mean_obj_diff": -0.25,
+        "mean_loss_diff": 129.5,
+        "mean_keep_frac": 0.0,
+        "mean_pos_cmd_frac": 1.0,
+        "mean_ticks": 2400.0
+      },
+      "script:1": {
+        "games": 8,
+        "wins": 6,
+        "draws": 0,
+        "losses": 2,
+        "win_rate": 0.75,
+        "non_loss_rate": 0.75,
+        "score_rate": 0.75,
+        "mean_obj_diff": 1.125,
+        "mean_loss_diff": -140.5,
+        "mean_keep_frac": 0.0,
+        "mean_pos_cmd_frac": 1.0,
+        "mean_ticks": 2152.5
+      },
+      "script:2": {
+        "games": 8,
+        "wins": 4,
+        "draws": 0,
+        "losses": 4,
+        "win_rate": 0.5,
+        "non_loss_rate": 0.5,
+        "score_rate": 0.5,
+        "mean_obj_diff": 0.5,
+        "mean_loss_diff": 268.1,
+        "mean_keep_frac": 0.0,
+        "mean_pos_cmd_frac": 1.0,
+        "mean_ticks": 2542.5
+      }
+    },
+    "confirmation_judge": {
+      "usable": false,
+      "checks": {
+        "val_cmd_acc": true,
+        "val_obj_pick_acc": true,
+        "vs_script0_score_rate": true,
+        "vs_script1_score_rate": true,
+        "active_command_mix": false
+      }
+    },
+    "exported_onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v1\\fulda_bot_v1.onnx",
+    "exported_int8_onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v1\\fulda_bot_v1.int8.onnx",
+    "onnx_size_mb": 15.23,
+    "csharp_onnx_verify": {
+      "load_info": {
+        "ok": true,
+        "side": 0,
+        "stateDim": 2048,
+        "numCommands": 6
+      },
+      "ticks_after_4_steps": 240,
+      "ok": true
+    },
+    "v1_total_wall_s": 1181.8,
+    "selection_closed_per_opponent": {
+      "script:0": {
+        "games": 8,
+        "wins": 6,
+        "draws": 0,
+        "losses": 2,
+        "win_rate": 0.75,
+        "non_loss_rate": 0.75,
+        "score_rate": 0.75,
+        "mean_obj_diff": 1.0,
+        "mean_loss_diff": 575.8,
+        "mean_keep_frac": 0.0,
+        "mean_pos_cmd_frac": 1.0,
+        "mean_ticks": 1972.5
+      },
+      "script:1": {
+        "games": 8,
+        "wins": 4,
+        "draws": 0,
+        "losses": 4,
+        "win_rate": 0.5,
+        "non_loss_rate": 0.5,
+        "score_rate": 0.5,
+        "mean_obj_diff": 0.125,
+        "mean_loss_diff": -894.2,
+        "mean_keep_frac": 0.0,
+        "mean_pos_cmd_frac": 1.0,
+        "mean_ticks": 2077.5
+      }
+    },
+    "env_note": "修正 closed_loop_eval 默认场景为与训练一致的对称自由前线（此前误用偏侧 mass-corridor 场景导致评测无效）"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "mass-corridor",
+  "name": "灰河走廊 · 1986",
+  "brief": "架空部署，北约与华约各十万人。下达航点，将部队带入地形区域，守住多数目标 90 秒。",
+  "turns": 12,
+  "reserve": 8,
+  "mass": true,
+  "sectors": [
+    { "code": "A", "name": "白石高地", "x": 137, "y": 61, "radius": 7, "initialControl": 24, "pressure": 7, "objective": "attack", "formation": "北岭旅", "command": "N0", "town": "white",
+      "opponent": { "name": "华约第1集团军", "grade": "团", "symbol": "infantry", "x": 159, "y": 53, "units": 36 } },
+    { "code": "B", "name": "灰河通道", "x": 106, "y": 98, "radius": 6, "initialControl": 39, "pressure": 9, "objective": "breakthrough", "formation": "西云旅", "command": "WN0", "friendlySymbol": "armor", "town": "bridge",
+      "opponent": { "name": "华约第2集团军", "grade": "旅", "symbol": "armor", "x": 135, "y": 92, "units": 36 } },
+    { "code": "C", "name": "南钟支点", "x": 128, "y": 140, "radius": 8, "initialControl": 67, "pressure": 8, "objective": "defend", "formation": "南河团", "command": "S0", "town": "bell",
+      "opponent": { "name": "华约第3集团军", "grade": "营", "symbol": "infantry", "x": 151, "y": 137, "units": 36 } }
+  ]
+}

@@ -1,0 +1,20 @@
+# 自博弈 / 对手池 PPO（BC 冷启动后用 init_checkpoint 热启动）
+preset: c_base
+device: cuda
+num_envs: 8
+rollout_steps: 32       # 每个并行环境每轮收集 32 个决策步
+decision_seconds: 60
+max_seconds: 3600
+gamma: 0.995
+gae_lambda: 0.95
+lr: 0.00015
+clip_eps: 0.2
+ppo_epochs: 3
+entropy_coef: 0.01
+value_coef: 0.5
+target_kl: 0.03
+reward_scale: 10.0
+opponent_types: ["script:0", "script:1", "script:2", "builtin", "self_past"]
+out_dir: runs/ppo_base
+save_every: 5
+max_updates: 1000

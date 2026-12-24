@@ -1,0 +1,15 @@
+{
+  "id": "corridor",
+  "name": "灰河走廊",
+  "brief": "夺取白石高地，打通灰河通道，同时守住南钟支点。",
+  "turns": 12,
+  "reserve": 8,
+  "sectors": [
+    { "code": "A", "name": "白石高地", "x": 137, "y": 61, "radius": 7, "initialControl": 24, "pressure": 7, "objective": "attack", "formation": "北岭旅", "command": "N0", "town": "white",
+      "opponent": { "name": "红杉步兵团", "grade": "团", "symbol": "infantry", "x": 159, "y": 53 } },
+    { "code": "B", "name": "灰河通道", "x": 106, "y": 98, "radius": 6, "initialControl": 39, "pressure": 9, "objective": "breakthrough", "formation": "西云旅", "command": "WN0", "friendlySymbol": "armor", "town": "bridge",
+      "opponent": { "name": "铁岭装甲旅", "grade": "旅", "symbol": "armor", "x": 135, "y": 92 } },
+    { "code": "C", "name": "南钟支点", "x": 128, "y": 140, "radius": 8, "initialControl": 67, "pressure": 8, "objective": "defend", "formation": "南河团", "command": "S0", "town": "bell",
+      "opponent": { "name": "河东守备营", "grade": "营", "symbol": "infantry", "x": 151, "y": 137 } }
+  ]
+}

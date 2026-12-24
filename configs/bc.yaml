@@ -1,0 +1,24 @@
+# 流式行为克隆（脚本老师 -> 方案C），jepa_weight 默认 0.1（适度引入 JEPA）
+preset: c_base
+seed: 42
+device: cuda
+num_envs: 12            # 16 核机器上实测 8~12 进程吞吐较好，留核给主进程与 GPU
+minibatch_size: 8       # N=20万全量输入时实测 fwd+bwd 峰值显存约 3.2GB（B=16 约 6.4GB）
+minibatches_per_batch: 1
+max_updates: 8000
+lr: 0.0003
+weight_decay: 0.01
+warmup_updates: 200
+grad_clip: 1.0
+keep_weight: 0.25
+label_smoothing: 0.05
+jepa_weight: 0.1        # 设为 0 即关闭 JEPA 辅助损失做对照
+jepa_tau: 0.996
+scenarios: [mass-corridor]
+teacher_styles: [0, 1, 2]
+env_overrides:
+  decisionSeconds: 60
+  maxSeconds: 3600
+out_dir: runs/bc_base
+save_every: 500
+log_every: 10

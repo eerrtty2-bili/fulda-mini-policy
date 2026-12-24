@@ -1,0 +1,208 @@
+{
+  "started_unix": 1798127582,
+  "environment": "FreePlay symmetricFrontline (3 objectives on front bisector, seed-varied, clean hold start)",
+  "budget": {
+    "updates_per_exp": 300,
+    "batch_size": 12,
+    "samples_per_exp": 3600,
+    "game_seconds_per_sample": 60,
+    "game_hours_demonstrations_per_exp": 60.0
+  },
+  "usable_criteria": {
+    "bc_validation": {
+      "cmd_acc_min": 0.85,
+      "cmd_acc_minus_majority_min": 0.05,
+      "pos_target_err_km_max": 6.0
+    },
+    "closed_loop": {
+      "script0_score_rate_min": 0.3,
+      "script1_score_rate_min": 0.55,
+      "pos_cmd_frac_range": [
+        0.03,
+        0.7
+      ]
+    },
+    "calibration_note": "基线：本环境下 script:0(均衡) vs script:1(强攻) 16 局为 12 胜 4 负，script:0 score_rate=0.75。"
+  },
+  "experiments": {
+    "A_jepa_0.1": {
+      "jepa_weight": 0.1,
+      "train_wall_s": 354.9,
+      "train_result": {
+        "done": true,
+        "global_step": 300,
+        "parameter_report": {
+          "total_with_value": 3861003,
+          "deploy_actor_no_value": 3842378,
+          "trunk_and_frontend_params": 3822498,
+          "action_head_params": 19880,
+          "value_head_params": 18625
+        },
+        "wall_s": 345.05,
+        "initial_val": {
+          "step": 0,
+          "wall_s": 1.71,
+          "cmd_acc": 0.0,
+          "majority_cmd_frac": 0.7235,
+          "pos_cmd_acc": 0.0,
+          "pos_target_err_km": 44.128
+        },
+        "final_val": {
+          "step": 300,
+          "wall_s": 344.95,
+          "cmd_acc": 0.99,
+          "majority_cmd_frac": 0.7235,
+          "pos_cmd_acc": 0.9727,
+          "pos_target_err_km": 9.5574
+        }
+      },
+      "closed_loop_last": {
+        "games": 16,
+        "wins": 4,
+        "draws": 4,
+        "losses": 8,
+        "win_rate": 0.25,
+        "score_rate": 0.375
+      },
+      "closed_loop_per_opponent": {
+        "script:0": {
+          "games": 8,
+          "wins": 4,
+          "draws": 4,
+          "losses": 0,
+          "win_rate": 0.5,
+          "non_loss_rate": 1.0,
+          "score_rate": 0.75,
+          "mean_obj_diff": 0.0,
+          "mean_loss_diff": 0.0,
+          "mean_keep_frac": 0.0,
+          "mean_pos_cmd_frac": 1.0,
+          "mean_ticks": 1440.0
+        },
+        "script:1": {
+          "games": 8,
+          "wins": 0,
+          "draws": 0,
+          "losses": 8,
+          "win_rate": 0.0,
+          "non_loss_rate": 0.0,
+          "score_rate": 0.0,
+          "mean_obj_diff": -2.0,
+          "mean_loss_diff": 41.5,
+          "mean_keep_frac": 0.0,
+          "mean_pos_cmd_frac": 1.0,
+          "mean_ticks": 1500.0
+        }
+      },
+      "usable_judgement_last": {
+        "usable": false,
+        "checks": {
+          "val_cmd_acc_min": true,
+          "val_cmd_margin": true,
+          "val_target_err_km": false,
+          "vs_script0_score_rate": true,
+          "vs_script1_score_rate": false,
+          "healthy_command_mix": false
+        },
+        "script0_score_rate": 0.75,
+        "script1_score_rate": 0.0,
+        "pos_cmd_frac": 1.0,
+        "val_cmd_minus_majority": 0.2665
+      },
+      "ckpt_last": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\ab_frontline_geo\\exp_A_jepa_0.1\\ckpt_last.pt"
+    },
+    "B_jepa_0.0": {
+      "jepa_weight": 0.0,
+      "train_wall_s": 341.6,
+      "train_result": {
+        "done": true,
+        "global_step": 300,
+        "parameter_report": {
+          "total_with_value": 3861003,
+          "deploy_actor_no_value": 3842378,
+          "trunk_and_frontend_params": 3822498,
+          "action_head_params": 19880,
+          "value_head_params": 18625
+        },
+        "wall_s": 339.4,
+        "initial_val": {
+          "step": 0,
+          "wall_s": 1.19,
+          "cmd_acc": 0.0,
+          "majority_cmd_frac": 0.7235,
+          "pos_cmd_acc": 0.0,
+          "pos_target_err_km": 44.128
+        },
+        "final_val": {
+          "step": 300,
+          "wall_s": 339.3,
+          "cmd_acc": 0.99,
+          "majority_cmd_frac": 0.7235,
+          "pos_cmd_acc": 0.9727,
+          "pos_target_err_km": 8.3872
+        }
+      },
+      "closed_loop_last": {
+        "games": 16,
+        "wins": 4,
+        "draws": 4,
+        "losses": 8,
+        "win_rate": 0.25,
+        "score_rate": 0.375
+      },
+      "closed_loop_per_opponent": {
+        "script:0": {
+          "games": 8,
+          "wins": 4,
+          "draws": 4,
+          "losses": 0,
+          "win_rate": 0.5,
+          "non_loss_rate": 1.0,
+          "score_rate": 0.75,
+          "mean_obj_diff": 0.0,
+          "mean_loss_diff": 0.0,
+          "mean_keep_frac": 0.0,
+          "mean_pos_cmd_frac": 1.0,
+          "mean_ticks": 1440.0
+        },
+        "script:1": {
+          "games": 8,
+          "wins": 0,
+          "draws": 0,
+          "losses": 8,
+          "win_rate": 0.0,
+          "non_loss_rate": 0.0,
+          "score_rate": 0.0,
+          "mean_obj_diff": -2.0,
+          "mean_loss_diff": 19.0,
+          "mean_keep_frac": 0.0,
+          "mean_pos_cmd_frac": 1.0,
+          "mean_ticks": 1500.0
+        }
+      },
+      "usable_judgement_last": {
+        "usable": false,
+        "checks": {
+          "val_cmd_acc_min": true,
+          "val_cmd_margin": true,
+          "val_target_err_km": false,
+          "vs_script0_score_rate": true,
+          "vs_script1_score_rate": false,
+          "healthy_command_mix": false
+        },
+        "script0_score_rate": 0.75,
+        "script1_score_rate": 0.0,
+        "pos_cmd_frac": 1.0,
+        "val_cmd_minus_majority": 0.2665
+      },
+      "ckpt_last": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\ab_frontline_geo\\exp_B_jepa_0.0\\ckpt_last.pt"
+    }
+  },
+  "comparison": {
+    "winner_for_v1": "A_jepa_0.1",
+    "winner_jepa_weight": 0.1,
+    "note": "闭环实战得分率为主、验证集模仿指标为辅；两组完全同预算、同初始化、同数据流顺序。"
+  },
+  "ab_finished_unix": 1798128485,
+  "ab_total_wall_s": 903
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FuldaHeadless</AssemblyName>
+    <RootNamespace>SilentCorridor</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <FuldaGamePcDir Condition="'$(FuldaGamePcDir)' == ''">../../game/pc/</FuldaGamePcDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(FuldaGamePcDir)MassFieldSimulation.cs" Link="GameSrc\MassFieldSimulation.cs" />
+    <Compile Include="$(FuldaGamePcDir)MassFieldSimulation.Free.cs" Link="GameSrc\MassFieldSimulation.Free.cs" />
+    <Compile Include="$(FuldaGamePcDir)MassFieldSimulation.Paths.cs" Link="GameSrc\MassFieldSimulation.Paths.cs" />
+    <Compile Include="$(FuldaGamePcDir)MassRoster.cs" Link="GameSrc\MassRoster.cs" />
+    <Compile Include="$(FuldaGamePcDir)MassFormationLocations.cs" Link="GameSrc\MassFormationLocations.cs" />
+    <Compile Include="$(FuldaGamePcDir)CampaignDispatch.cs" Link="GameSrc\CampaignDispatch.cs" />
+    <Compile Include="$(FuldaGamePcDir)CampaignCatalog.cs" Link="GameSrc\CampaignCatalog.cs" />
+    <Compile Include="$(FuldaGamePcDir)CampaignTerrain.cs" Link="GameSrc\CampaignTerrain.cs" />
+    <Compile Include="$(FuldaGamePcDir)Towns.cs" Link="GameSrc\Towns.cs" />
+    <Compile Include="$(FuldaGamePcDir)TownGround.cs" Link="GameSrc\TownGround.cs" />
+    <Compile Include="$(FuldaGamePcDir)MapDistance.cs" Link="GameSrc\MapDistance.cs" />
+    <Compile Include="$(FuldaGamePcDir)GameFiles.cs" Link="GameSrc\GameFiles.cs" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.23.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+{
+  "id": "crossings",
+  "name": "赤松与长湾",
+  "brief": "清理赤松埠的障碍区，并派部队在长湾维持守备。",
+  "turns": 12,
+  "reserve": 6,
+  "sectors": [
+    { "code": "A", "name": "赤松埠", "x": 90, "y": 125, "radius": 6, "initialControl": 27, "pressure": 6, "objective": "attack",
+      "formation": "南河团", "command": "S0", "town": "pine",
+      "opponent": { "name": "赤松守军", "grade": "班", "symbol": "infantry", "x": 91, "y": 125, "units": 8 } },
+    { "code": "B", "name": "长湾堤岸", "x": 134, "y": 159, "radius": 6, "initialControl": 66, "pressure": 7, "objective": "defend",
+      "formation": "东湾团", "command": "ES0", "town": "bay",
+      "opponent": { "name": "长湾巡队", "grade": "班", "symbol": "infantry", "x": 135, "y": 159, "units": 10 } }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "source": "v1 pointer best: J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v1_pointer\\round_2\\train\\ckpt_last.pt",
+  "model_config": {
+    "unit_feat_dim": 28,
+    "slot_feat_dim": 16,
+    "obj_feat_dim": 12,
+    "num_commands": 6,
+    "grid_w": 64,
+    "grid_h": 64,
+    "hidden_size": 192,
+    "unit_dim": 64,
+    "num_summary_tokens": 16,
+    "routed_k": 512,
+    "num_layers": 3,
+    "num_heads": 6,
+    "num_kv_heads": 2,
+    "recurrent_type": "delta",
+    "recurrent_heads": 2,
+    "delta_key_dim": 32,
+    "delta_value_dim": 32
+  },
+  "parameter_report": {
+    "total_with_value": 3898635,
+    "deploy_actor_no_value": 3880010,
+    "trunk_and_frontend_params": 3860130,
+    "action_head_params": 19880,
+    "value_head_params": 18625
+  },
+  "state_dim": 2048,
+  "num_commands": 6,
+  "target_encoding": "continuous_normalized_xy (x_km/200, y_km/200)",
+  "export_report": {
+    "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v1\\fulda_bot_v1.onnx",
+    "onnx_size_mb": 15.23,
+    "export_seconds": 1.0,
+    "parity": [
+      {
+        "n_entities": 200000,
+        "max_abs_err": 0.0066204071044921875,
+        "onnx_cpu_latency_s": 0.0294
+      },
+      {
+        "n_entities": 50000,
+        "max_abs_err": 0.0035715103149414062,
+        "onnx_cpu_latency_s": 0.0101
+      }
+    ]
+  },
+  "int8_size_mb": 4.519,
+  "int8_path": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v1\\fulda_bot_v1.int8.onnx",
+  "int8_smoke_ok": true
+}

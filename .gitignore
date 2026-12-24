@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+runtime/
+data/
+bin/
+obj/
+.vs/
+*.log
+models_prebuilt/
+game/pc/bin/
+game/pc/obj/
+game/pc/Assets/*.bin.gz
+*.mp4
