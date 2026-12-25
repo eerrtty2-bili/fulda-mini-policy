@@ -86,7 +86,8 @@ class BudgetCommandModel(nn.Module):
         self.dst_q = nn.Linear(self.hidden_size, self.hidden_size, bias=False)
         self.scope_head = nn.Linear(self.hidden_size, 4)
         self.duty_head = nn.Linear(self.hidden_size, 6)
-        self.order_head = nn.Linear(self.hidden_size, 5)
+        self.num_orders = int(config.get("num_orders", 5))
+        self.order_head = nn.Linear(self.hidden_size, self.num_orders)
         self.src_off_head = nn.Linear(self.hidden_size, 2)
         self.dst_off_head = nn.Linear(self.hidden_size, 2)
         self.value_head = nn.Linear(self.hidden_size, 1)
@@ -150,7 +151,7 @@ def decode_budget_outputs(out: dict[str, np.ndarray], cand_xy_norm: np.ndarray,
     dc = out["dst_logits"].reshape(K, -1)
     sco = out["scope_logits"].reshape(K, 4)
     du = out["duty_logits"].reshape(K, 6)
-    od = out["order_logits"].reshape(K, 5)
+    od = out["order_logits"].reshape(K, -1)
     so = out["src_off"].reshape(K, 2)
     do = out["dst_off"].reshape(K, 2)
 

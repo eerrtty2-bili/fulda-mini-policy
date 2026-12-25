@@ -10,7 +10,7 @@ internal sealed class HeadlessEnv
     internal const int SlotFeatDim = 36;
     internal const int CandCount = 256;          // 16x16 neutral terrain candidate points (not objectives!)
     internal const int ObjFeatDim = 16;          // features per terrain candidate point
-    internal const int DefaultBudgetK = 24;
+    internal const int DefaultBudgetK = 5000;
 
     // Candidate terrain grid geometry (16x16 evenly spaced points)
     internal const double CandX0 = 40, CandX1 = 160, CandY0 = 20, CandY1 = 180;
@@ -62,6 +62,7 @@ internal sealed class HeadlessEnv
     private long prevLoss0, prevLoss1;
 
     private int teacherStyle0 = 0, teacherStyle1 = 1;
+    private string formationMode = "scenario";
     private bool[] builtinSide = [false, false];
     private int decisionSeconds = 120, maxSeconds = 172800, winHoldSeconds = 21600;
     private float lossShareWin = 0.30f, annihilationFrac = 0.20f, minTotalLossForRatio = 12000f;
@@ -151,9 +152,10 @@ internal sealed class HeadlessEnv
     {
         if (cfg.ValueKind != JsonValueKind.Object) cfg = JsonDocument.Parse("{}").RootElement;
         EnsureTerrainGrids();
-        cmdBudget = Math.Clamp(GetInt(cfg, "cmdBudget", DefaultBudgetK), 4, 64);
+        cmdBudget = Math.Clamp(GetInt(cfg, "cmdBudget", DefaultBudgetK), 1, 5000);
 
         string mode = GetString(cfg, "mode", "scenario");
+        formationMode = GetString(cfg, "formationMode", "scenario");
         teacherStyle0 = GetInt(cfg, "teacherStyle0", 0);
         teacherStyle1 = GetInt(cfg, "teacherStyle1", 0);
         if (cfg.TryGetProperty("teacherStyles", out var ts) && ts.ValueKind == JsonValueKind.Array && ts.GetArrayLength() >= 2)
@@ -214,27 +216,14 @@ internal sealed class HeadlessEnv
 
         roster = new MassRoster();
         battle.Connect(roster, -1, initialReport: false);
-        // Seed-varied initial deployment jitter (deterministic per seed; land-checked) so seeds differ meaningfully
-        var rngJ = new Random(seed * 7919 + 13);
-        int nb = MassFieldSimulation.BattalionsPerSide;
-        var groupDx = new double[40]; var groupDy = new double[40];
-        for (int g = 0; g < 40; g++) { groupDx[g] = (rngJ.NextDouble() - 0.5) * 2.4; groupDy[g] = (rngJ.NextDouble() - 0.5) * 5.0; }
-        for (int i = 0; i < NE; i++)
-        {
-            var u = battle.Units[i];
-            if (u.Strength <= 0) continue;
-            int bn = u.Battalion % nb;
-            int gIdx = (bn / 5) % 40; // brigade-scale jitter groups
-            var np = MapDistance.Wrap(new Km(u.Position.X + groupDx[gIdx], u.Position.Y + groupDy[gIdx]));
-            if (WorldLand.Contains(np)) { u.Position = np; u.Destination = np; }
-        }
+        ApplyFormation(formationMode, seed);
         battle.ForceRecountNow();
         var (l0, l1) = battle.CumulativeLosses();
         prevLoss0 = l0; prevLoss1 = l1;
         prevMeanTerrainFav0 = MeanTerrainFavOfOwn(0); prevMeanTerrainFav1 = MeanTerrainFavOfOwn(1);
         return new
         {
-            ok = true, schemaVersion = SchemaVersion, seed, mode, cmdBudget, slotsPerSide = CtxPerSide,
+            ok = true, schemaVersion = SchemaVersion, seed, mode, formationMode, cmdBudget, slotsPerSide = CtxPerSide,
             contextMode = "geographic_8x8_summary", nEntities = NE, nTerrainCandidates = CandCount,
             ticks = battle.Ticks, numCommands = 5,
             maxSeconds, winHoldSeconds, lossShareWin, annihilationFrac, minTotalLossForRatio,
@@ -269,7 +258,7 @@ internal sealed class HeadlessEnv
         slotFeat = new float[2 * CtxPerSide * SlotFeatDim];
         objFeat = new float[CandCount * ObjFeatDim];
         Array.Copy(sCandStatic, objFeat, sCandStatic.Length);
-        teacher = new float[2 * cmdBudget * OrderPoints.RecordWidth];
+        teacher = new float[2 * labelTeacherK * OrderPoints.RecordWidth];
 
         float timeFrac = maxSeconds > 0 ? Math.Min(2f, battle.Ticks / (float)maxSeconds) : 0f;
         double dayAngle = 2.0 * Math.PI * (((8.0 * 3600 + battle.Ticks) % 86400) / 86400.0);
@@ -379,9 +368,9 @@ internal sealed class HeadlessEnv
             }
         }
 
-        var r0 = Teachers.ComputeBudgetOrders(0, cmdBudget);
+        var r0 = Teachers.ComputeBudgetOrders(0, labelTeacherK, teacherStyle0);
         Array.Copy(r0, 0, teacher, 0, r0.Length);
-        var r1 = Teachers.ComputeBudgetOrders(1, cmdBudget);
+        var r1 = Teachers.ComputeBudgetOrders(1, labelTeacherK, teacherStyle1);
         Array.Copy(r1, 0, teacher, r1.Length, r1.Length);
     }
 
@@ -432,9 +421,10 @@ internal sealed class HeadlessEnv
         ["teacherOffset"] = n * UnitFeatDim + 2 * sc * SlotFeatDim + CandCount * ObjFeatDim,
         ["nEntities"] = n, ["slotsPerSide"] = sc, ["nObjectives"] = CandCount, // nObjectives field reused for candidate count C
         ["unitFeatDim"] = UnitFeatDim, ["slotFeatDim"] = SlotFeatDim, ["objFeatDim"] = ObjFeatDim,
-        ["cmdBudget"] = cmdBudget, ["teacherFeatDim"] = OrderPoints.RecordWidth, ["teacherRows"] = 2 * cmdBudget,
+        ["cmdBudget"] = cmdBudget, ["teacherFeatDim"] = OrderPoints.RecordWidth, ["teacherRows"] = 2 * labelTeacherK,
         ["candHalfNorm"] = new[] { CandHalfWNorm, CandHalfHNorm },
-        ["scopeRadiiKm"] = OrderPoints.ScopeRadiiKm
+        ["scopeRadiiKm"] = OrderPoints.ScopeRadiiKm,
+        ["formationMode"] = formationMode
     };
 
     private static byte[] ConcatFloats(params float[][] arrays)
@@ -456,8 +446,9 @@ internal sealed class HeadlessEnv
     {
         if (battle is null) throw new InvalidOperationException("尚未 reset");
         int orders0 = 0, orders1 = 0;
-        float[]? effS0 = useTeacher0 ? Teachers.ComputeBudgetOrders(0, cmdBudget) : s0Recs;
-        float[]? effS1 = useTeacher1 ? Teachers.ComputeBudgetOrders(1, cmdBudget) : s1Recs;
+        int teacherExecK = Math.Min(cmdBudget, 64);
+        float[]? effS0 = useTeacher0 ? Teachers.ComputeBudgetOrders(0, teacherExecK, teacherStyle0) : s0Recs;
+        float[]? effS1 = useTeacher1 ? Teachers.ComputeBudgetOrders(1, teacherExecK, teacherStyle1) : s1Recs;
         if (effS0 is not null && !builtinSide[0]) orders0 = ApplyBudgetOrders(0, effS0);
         if (effS1 is not null && !builtinSide[1]) orders1 = ApplyBudgetOrders(1, effS1);
 
@@ -579,6 +570,100 @@ internal sealed class HeadlessEnv
         return -1;
     }
 
+    private void ApplyFormation(string fm, int seed)
+    {
+        if (battle is null) return;
+        var units = battle.Units;
+        int bSize = MassFieldSimulation.BattalionSize;
+        int totalGroups = 2 * MassFieldSimulation.BattalionsPerSide;
+        var sumX = new double[totalGroups]; var sumY = new double[totalGroups]; var cnt = new int[totalGroups];
+        for (int i = 0; i < units.Count; i++)
+        {
+            var u = units[i];
+            if (u.Strength <= 0) continue;
+            int g = u.Id / bSize;
+            if (g < 0 || g >= totalGroups) continue;
+            sumX[g] += u.Position.X; sumY[g] += u.Position.Y; cnt[g]++;
+        }
+        var cx = new double[totalGroups]; var cy = new double[totalGroups]; var active = new bool[totalGroups];
+        for (int g = 0; g < totalGroups; g++)
+            if (cnt[g] > 0) { cx[g] = sumX[g] / cnt[g]; cy[g] = sumY[g] / cnt[g]; active[g] = true; }
+
+        if (fm == "wide" || fm == "scrambled")
+        {
+            var rng = new Random(unchecked(seed * 104729 + 991));
+            var nx = new double[totalGroups]; var ny = new double[totalGroups];
+            var placedX = new List<double>(); var placedY = new List<double>();
+            for (int g = 0; g < totalGroups; g++)
+            {
+                if (!active[g]) continue;
+                for (int attempt = 0; attempt < 80; attempt++)
+                {
+                    double tx, ty;
+                    if (fm == "scrambled")
+                    {
+                        tx = 22.0 + rng.NextDouble() * 156.0;
+                        ty = 12.0 + rng.NextDouble() * 176.0;
+                    }
+                    else
+                    {
+                        tx = Math.Clamp(100.0 + (cx[g] - 100.0) * 1.6 + (rng.NextDouble() - 0.5) * 46.0, 12.0, 188.0);
+                        ty = Math.Clamp(100.0 + (cy[g] - 100.0) * 1.25 + (rng.NextDouble() - 0.5) * 80.0, 10.0, 190.0);
+                    }
+                    if (!WorldLand.Contains(new Km(tx, ty))) continue;
+                    if (fm == "scrambled" && attempt < 50)
+                    {
+                        bool okSpace = true;
+                        for (int k = 0; k < placedX.Count; k++)
+                        {
+                            double ddx = placedX[k] - tx, ddy = placedY[k] - ty;
+                            if (ddx * ddx + ddy * ddy < 6.0 * 6.0) { okSpace = false; break; }
+                        }
+                        if (!okSpace) continue;
+                    }
+                    nx[g] = tx; ny[g] = ty;
+                    placedX.Add(tx); placedY.Add(ty);
+                    break;
+                }
+                if (nx[g] == 0) { nx[g] = cx[g]; ny[g] = cy[g]; }
+            }
+            for (int i = 0; i < units.Count; i++)
+            {
+                var u = units[i];
+                if (u.Strength <= 0) continue;
+                int g = u.Id / bSize;
+                if (g < 0 || g >= totalGroups || !active[g]) continue;
+                double scale = fm == "scrambled" ? 0.5 : 0.65;
+                double dx = (u.Position.X - cx[g]) * scale, dy = (u.Position.Y - cy[g]) * scale;
+                var np = MapDistance.Wrap(new Km(nx[g] + dx, ny[g] + dy));
+                if (WorldLand.Contains(np)) u.Position = np;
+            }
+        }
+        else
+        {
+            var rngJ = new Random(seed * 7919 + 13);
+            var groupDx = new double[40]; var groupDy = new double[40];
+            for (int g = 0; g < 40; g++) { groupDx[g] = (rngJ.NextDouble() - 0.5) * 2.4; groupDy[g] = (rngJ.NextDouble() - 0.5) * 5.0; }
+            for (int i = 0; i < units.Count; i++)
+            {
+                var u = units[i];
+                if (u.Strength <= 0) continue;
+                int gIdx = ((u.Battalion % MassFieldSimulation.BattalionsPerSide) / 5) % 40;
+                var np = MapDistance.Wrap(new Km(u.Position.X + groupDx[gIdx], u.Position.Y + groupDy[gIdx]));
+                if (WorldLand.Contains(np)) u.Position = np;
+            }
+        }
+
+        for (int sIdx = 0; sIdx < 2; sIdx++)
+            if (!builtinSide[sIdx])
+            {
+                var ids = new int[MassFieldSimulation.PerSide];
+                for (int k = 0; k < ids.Length; k++) ids[k] = sIdx * MassFieldSimulation.PerSide + k;
+                battle.HoldEntities(ids, false);
+            }
+        battle.ForceRecountNow();
+    }
+
     private float MeanTerrainFavOfOwn(int side)
     {
         if (battle is null) return 0f;
@@ -614,24 +699,25 @@ internal sealed class HeadlessEnv
 
     private int ApplyBudgetOrders(int side, float[] recs)
     {
-        int m = slotsPerSideC(), w = OrderPoints.RecordWidth;
-        if (recs.Length < m * w) return 0;
+        int w = OrderPoints.RecordWidth;
+        if (recs.Length < w || battle is null) return 0;
+        int recCount = recs.Length / w;
         RebuildBuckets();
         decisionSerial++;
         int serial = decisionSerial;
-        var units = battle!.Units;
+        var units = battle.Units;
         int ordersDone = 0;
         var sel = new List<int>(512);
 
-        for (int k = 0; k < m; k++)
+        for (int k = 0; k < recCount; k++)
         {
-            if (ordersDone >= m) break; // HARD BUDGET CAP: at most K commands per moment
+            if (ordersDone >= cmdBudget) break; // HARD BUDGET CAP: configurable at most cmdBudget (up to 5000) commands per moment
             int o = k * w;
             if (recs[o] < 0.5f) continue;
             float sx = recs[o + 1], sy = recs[o + 2];
-            double radius = Math.Clamp(recs[o + 3], 0.0, 8.0);
+            double radius = Math.Clamp(recs[o + 3], 0.0, 32.0);
             int dutyF = Math.Clamp((int)recs[o + 4], 0, 5);
-            int orderType = Math.Clamp((int)recs[o + 5], 0, 4);
+            int orderType = Math.Clamp((int)recs[o + 5], 0, 5);
             float tx = recs[o + 6], ty = recs[o + 7];
 
             sel.Clear();
@@ -686,6 +772,29 @@ internal sealed class HeadlessEnv
                 case 2: battle.FastMoveEntities(sel, dst, MassOrder.Move, true); break;
                 case 3: battle.FastMoveEntities(sel, dst, MassOrder.Rally, false); break;
                 case 4: battle.HoldEntities(sel, false); break;
+                case 5:
+                {
+                    // Attack: snap destination onto the nearest live enemy unit near (tx, ty) so assault routes close to contact
+                    double bestD2 = 14.0 * 14.0; double bxE = tx, byE = ty; bool foundE = false;
+                    int bx0 = Math.Clamp((int)((tx - 14 - BucketOrigin) / BucketCellKm), 0, BucketCells - 1);
+                    int bx1 = Math.Clamp((int)((tx + 14 - BucketOrigin) / BucketCellKm), 0, BucketCells - 1);
+                    int by0 = Math.Clamp((int)((ty - 14 - BucketOrigin) / BucketCellKm), 0, BucketCells - 1);
+                    int by1 = Math.Clamp((int)((ty + 14 - BucketOrigin) / BucketCellKm), 0, BucketCells - 1);
+                    for (int by = by0; by <= by1; by++)
+                    for (int bx = bx0; bx <= bx1; bx++)
+                    foreach (int eid in buckets[by * BucketCells + bx])
+                    {
+                        var eu = units[eid];
+                        if (eu.Strength <= 0 || eu.Side == side) continue;
+                        double ex = MapDistance.NearestCopy(eu.Position.X, tx), ey = eu.Position.Y;
+                        double dx = ex - tx, dy = ey - ty;
+                        double d2 = dx * dx + dy * dy;
+                        if (d2 < bestD2) { bestD2 = d2; bxE = eu.Position.X; byE = eu.Position.Y; foundE = true; }
+                    }
+                    var atkDst = foundE ? MapDistance.Wrap(new Km(bxE, byE)) : dst;
+                    battle.FastMoveEntities(sel, atkDst, MassOrder.Attack, false);
+                    break;
+                }
             }
             ordersDone++;
         }
@@ -693,6 +802,7 @@ internal sealed class HeadlessEnv
     }
 
     private int slotsPerSideC() => cmdBudget;
+    private int labelTeacherK => Math.Min(cmdBudget, 24);
 
     public byte[] StaticUnitMeta()
     {

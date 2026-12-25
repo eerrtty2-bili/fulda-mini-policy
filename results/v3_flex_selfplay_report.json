@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0.0-flex",
+  "description": "Domain-randomized self-play PPO + model pool + style-diverse scripts, formation modes scenario/wide/scrambled, Attack order (5)",
+  "parameter_report": {
+    "total_with_value": 4283192,
+    "deploy_actor_no_value": 4282999,
+    "value_head_params": 193
+  },
+  "ppo": {
+    "iterations_done": 24,
+    "wall_s": 2775.6,
+    "best_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\flex_v3\\best_sp.pt",
+    "final_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\flex_v3\\ckpt_sp_final.pt",
+    "best_score": 0.1186
+  },
+  "cross_formation_script1": {
+    "scenario": {
+      "new": {
+        "wins": 11,
+        "losses": 1,
+        "draws": 0,
+        "win_rate": 0.9167,
+        "mean_own_loss_share": 0.4864,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      },
+      "old_hard": {
+        "wins": 6,
+        "losses": 6,
+        "draws": 0,
+        "win_rate": 0.5,
+        "mean_own_loss_share": 0.4959,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      }
+    },
+    "wide": {
+      "new": {
+        "wins": 5,
+        "losses": 7,
+        "draws": 0,
+        "win_rate": 0.4167,
+        "mean_own_loss_share": 0.5177,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      },
+      "old_hard": {
+        "wins": 7,
+        "losses": 5,
+        "draws": 0,
+        "win_rate": 0.5833,
+        "mean_own_loss_share": 0.4815,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      }
+    },
+    "scrambled": {
+      "new": {
+        "wins": 6,
+        "losses": 6,
+        "draws": 0,
+        "win_rate": 0.5,
+        "mean_own_loss_share": 0.5105,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      },
+      "old_hard": {
+        "wins": 8,
+        "losses": 4,
+        "draws": 0,
+        "win_rate": 0.6667,
+        "mean_own_loss_share": 0.5019,
+        "mean_game_hours": 6.0,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "worker_errors": 0
+      }
+    },
+    "chosen_new_tag": "final_sp",
+    "chosen_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\flex_v3\\ckpt_sp_final.pt"
+  },
+  "chosen_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\flex_v3\\ckpt_sp_final.pt",
+  "head_to_head": [
+    {
+      "a_label": "new_selfplay",
+      "b_label": "old_hard",
+      "games": 24,
+      "a_wins": 22,
+      "b_wins": 2,
+      "draws": 0,
+      "a_win_rate": 0.9167,
+      "a_score_rate": 0.9167,
+      "a_mean_loss_share": 0.4728,
+      "mean_game_hours": 6.0,
+      "wall_s": 469.4,
+      "formation_mode": "scenario"
+    },
+    {
+      "a_label": "new_selfplay",
+      "b_label": "old_hard",
+      "games": 24,
+      "a_wins": 9,
+      "b_wins": 15,
+      "draws": 0,
+      "a_win_rate": 0.375,
+      "a_score_rate": 0.375,
+      "a_mean_loss_share": 0.5203,
+      "mean_game_hours": 6.0,
+      "wall_s": 393.5,
+      "formation_mode": "wide"
+    },
+    {
+      "a_label": "new_selfplay",
+      "b_label": "old_hard",
+      "games": 24,
+      "a_wins": 13,
+      "b_wins": 11,
+      "draws": 0,
+      "a_win_rate": 0.5417,
+      "a_score_rate": 0.5417,
+      "a_mean_loss_share": 0.4783,
+      "mean_game_hours": 6.0,
+      "wall_s": 343.1,
+      "formation_mode": "scrambled"
+    }
+  ],
+  "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_selfplay_v3.onnx",
+  "onnx_int8": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_selfplay_v3.int8.onnx",
+  "onnx_meta": {
+    "onnx_size_mb": 16.732,
+    "max_abs_err": 0.0006103515625,
+    "onnx_cpu_full_200k_latency_s": 0.0288,
+    "int8_size_mb": 4.887,
+    "int8_path": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_selfplay_v3.int8.onnx"
+  },
+  "csharp_onnx_verify": {
+    "load_ok": true,
+    "max_orders_seen": 23,
+    "budget_K": 24,
+    "budget_respected": true
+  },
+  "replay": {
+    "mp4": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\promo\\replay_flex_scrambled.mp4",
+    "info": {
+      "mp4": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\promo\\replay_flex_scrambled.mp4",
+      "frames": 361,
+      "duration_s": 18.1
+    },
+    "chosen": {
+      "model_side": 0,
+      "result": "win",
+      "game_hours": 48.0,
+      "losses": [
+        33032,
+        43007
+      ],
+      "own_loss_share": 0.4344
+    }
+  }
+}

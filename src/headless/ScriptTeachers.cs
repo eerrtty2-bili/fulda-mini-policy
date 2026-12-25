@@ -15,7 +15,7 @@ internal sealed class ScriptTeachers
     }
 
     // Returns records (K*8 floats) and writes active apply flags into records[k*8].
-    internal float[] ComputeBudgetOrders(int side, int kBudget)
+    internal float[] ComputeBudgetOrders(int side, int kBudget, int style = 0)
     {
         var recs = new float[kBudget * OrderPoints.RecordWidth];
         int totalPerSide = MassFieldSimulation.PerSide;
@@ -41,15 +41,15 @@ internal sealed class ScriptTeachers
         int nSupport = kBudget - nInf - nArmor - nRecon;
         if (nSupport < 0) nSupport = 0;
 
-        WriteRoleRecords(recs, 0, nInf, byDuty[0], 0, side, dir, scopeClass: 3, radiusKm: 4.0);
-        WriteRoleRecords(recs, nInf, nArmor, byDuty[1], 1, side, dir, scopeClass: 3, radiusKm: 4.0);
-        WriteRoleRecords(recs, nInf + nArmor, nRecon, byDuty[2], 2, side, dir, scopeClass: 2, radiusKm: 1.5);
-        WriteRoleRecords(recs, nInf + nArmor + nRecon, nSupport, byDuty[4], 4, side, dir, scopeClass: 3, radiusKm: 4.0);
+        WriteRoleRecords(recs, 0, nInf, byDuty[0], 0, side, dir, scopeClass: 3, radiusKm: 20.0, style);
+        WriteRoleRecords(recs, nInf, nArmor, byDuty[1], 1, side, dir, scopeClass: 3, radiusKm: 20.0, style);
+        WriteRoleRecords(recs, nInf + nArmor, nRecon, byDuty[2], 2, side, dir, scopeClass: 2, radiusKm: 10.0, style);
+        WriteRoleRecords(recs, nInf + nArmor + nRecon, nSupport, byDuty[4], 4, side, dir, scopeClass: 2, radiusKm: 10.0, style);
         return recs;
     }
 
     private void WriteRoleRecords(float[] recs, int slotStart, int slotCount, List<(double X, double Y)> pts,
-                                  int role, int side, double dir, int scopeClass, double radiusKm)
+                                  int role, int side, double dir, int scopeClass, double radiusKm, int style)
     {
         int oWidth = OrderPoints.RecordWidth;
         if (slotCount <= 0) return;
@@ -68,14 +68,18 @@ internal sealed class ScriptTeachers
             double sx = 0, sy = 0;
             for (int j = a; j < b; j++) { sx += sorted[j].X; sy += sorted[j].Y; }
             double cx = sx / (b - a), cy = sy / (b - a);
+            // Snap src to a REAL soldier position near the median member of this cluster (avoids empty-space centroids on scattered maps)
+            var med = sorted[(a + b) / 2];
+            cx = med.X; cy = med.Y;
 
-            int bestC = PickTargetCandidate(cx, cy, role, side, dir);
+            int bestC = PickTargetCandidate(cx, cy, role, side, dir, style);
             double dstX = candX[bestC], dstY = candY[bestC];
             double distDst = new Km(cx, cy).Distance(new Km(dstX, dstY));
 
             int orderType;
-            if (role == 0) orderType = distDst < 1.2 ? 1 : 0;         // Infantry: Move to terrain -> Hold on position
-            else if (role == 1) orderType = 0;                        // Armor: Move / maneuver breakthrough
+            if (role == 0)
+                orderType = style == 1 ? (distDst < 0.8 ? 1 : 5) : style == 2 ? (distDst < 3.2 ? 1 : 0) : (distDst < 1.2 ? 1 : 0);
+            else if (role == 1) orderType = style == 1 ? 5 : 0;      // Aggressive armor uses Attack order (5)
             else if (role == 2) orderType = 2;                        // Recon: ScoutMove
             else orderType = 3;                                       // Support: Reserve / Rally rear staging
 
@@ -89,12 +93,15 @@ internal sealed class ScriptTeachers
         }
     }
 
-    private int PickTargetCandidate(double sx, double sy, int role, int side, double dir)
+    private int PickTargetCandidate(double sx, double sy, int role, int side, double dir, int style)
     {
         int best = 0;
         double bestScore = double.NegativeInfinity;
-        // Local desired tactical anchor relative to cluster position, bounded distance so no map-edge pull
-        double offset = role == 0 ? 10.0 : role == 1 ? 15.0 : role == 2 ? 22.0 : -10.0;
+        double offset = style == 1
+            ? (role == 0 ? 21.0 : role == 1 ? 30.0 : role == 2 ? 34.0 : -5.0)
+            : style == 2
+                ? (role == 0 ? 3.5 : role == 1 ? 6.0 : role == 2 ? 12.0 : -14.0)
+                : (role == 0 ? 10.0 : role == 1 ? 15.0 : role == 2 ? 22.0 : -10.0);
         double desiredX = sx + offset * dir;
         double desiredY = sy + (role == 2 ? ((side == 0 ? 1 : -1) * 3.0) : 0.0);
         for (int c = 0; c < candX.Length; c++)

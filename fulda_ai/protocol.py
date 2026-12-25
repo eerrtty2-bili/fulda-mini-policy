@@ -81,11 +81,8 @@ class ObsBatch:
         return self.slot_feat[side * m : (side + 1) * m]
 
     def teacher_for_side(self, side: int) -> np.ndarray:
-        if "cmdBudget" in self.meta and self.teacher.shape[0] == 2 * int(self.meta["cmdBudget"]):
-            k = int(self.meta["cmdBudget"])
-            return self.teacher[side * k : (side + 1) * k]
-        m = self.m_per_side
-        return self.teacher[side * m : (side + 1) * m]
+        k = int(self.teacher.shape[0]) // 2
+        return self.teacher[side * k : (side + 1) * k]
 
 
 @dataclass

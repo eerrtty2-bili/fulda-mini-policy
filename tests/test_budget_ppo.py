@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 
-from fulda_ai.budget_ppo import (BudgetJEPAHead, budget_logp_entropy, jepa_aux_loss, sample_budget_actions)
+from fulda_ai.budget_ppo import (SCOPE_RADII, BudgetJEPAHead, budget_logp_entropy, jepa_aux_loss, sample_budget_actions)
 from fulda_ai.models.budget_policy import BudgetCommandModel
 from fulda_ai.budget_train import make_budget_config
 
@@ -25,7 +25,7 @@ def test_budget_ppo_logp_and_jepa_consistency():
     assert torch.isfinite(logp).all() and torch.isfinite(ent).all()
     assert recs.shape == (B, 8, 8) and recs.dtype == np.float32
     assert np.all((recs[..., 0] == 0) | (recs[..., 0] == 1))
-    exp_r = np.asarray([0.0, 0.4, 1.5, 4.0], dtype=np.float32)[act["scope"].numpy()]
+    exp_r = np.asarray(SCOPE_RADII, dtype=np.float32)[act["scope"].numpy()]
     assert np.allclose(recs[..., 3], exp_r)
 
     jepa = BudgetJEPAHead(model.hidden_size)

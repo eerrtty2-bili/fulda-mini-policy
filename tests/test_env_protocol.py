@@ -26,7 +26,8 @@ def test_budget_protocol_and_limits():
         o = env.observe()
         assert o.unit_feat.shape == (200000, 40)
         assert o.slots_for_side(0).shape == (64, 36)
-        assert o.teacher_for_side(0).shape == (K, 8)
+        assert K == 5000
+        assert o.teacher_for_side(0).shape == (min(K, 24), 8)
         assert o.obj_feat.shape == (256, 16)
 
         # Teacher budget step: executed commands must never exceed hard budget K.

@@ -89,12 +89,14 @@ class HeadlessProcess:
     def step(self, cmd: EnvStepCmd) -> StepResult:
         sides = sorted(cmd.external.keys())
         blob = bytearray()
+        ext_ks: list[int] = []
+        rw = int(self.hello_info.get("teacherFeatDim", 8))
         for s in sides:
             arr = np.ascontiguousarray(cmd.external[s], dtype="<f4").reshape(-1)
-            rw = int(self.hello_info.get("teacherFeatDim", 8))
-            expected = self.cmd_budget * rw
-            if arr.size != expected:
-                raise ValueError(f"side {s} 预算指令尺寸 {arr.shape} 应为元素数 {expected} (K={self.cmd_budget}, 宽={rw})")
+            if arr.size % rw != 0:
+                raise ValueError(f"side {s} 预算指令元素数 {arr.size} 不是宽度 {rw} 的整数倍")
+            rows = arr.size // rw
+            ext_ks.append(rows)
             blob.extend(arr.tobytes())
         payload: dict[str, Any] = {
             "cmd": "step",
@@ -102,6 +104,8 @@ class HeadlessProcess:
             "teacherSides": list(cmd.teacher),
             "onnxSides": list(cmd.onnx),
             "threshold": float(cmd.threshold),
+            "externalK": int(ext_ks[0] if ext_ks else 0),
+            "externalKs": ext_ks,
         }
         if cmd.steps is not None:
             payload["steps"] = int(cmd.steps)
@@ -120,6 +124,7 @@ class HeadlessProcess:
                 "cumLosses": h.get("cumLosses"),
                 "favHoldHours": h.get("favHoldHours"),
                 "favCtrl": h.get("favCtrl"),
+                "formationMode": obs.meta.get("formationMode"),
                 "ordersExecuted": h.get("ordersExecuted"),
             },
         )
@@ -242,7 +247,7 @@ def default_env_config(**overrides) -> dict[str, Any]:
         "mode": "scenario",
         "scenarioId": "mass-corridor",
         "seed": 0,
-        "cmdBudget": 24,
+        "cmdBudget": 5000,
         "decisionSeconds": 120,
         "maxSeconds": 172800,      # 48h game time
         "winHoldSeconds": 21600,   # 6h favorable terrain control
@@ -250,6 +255,7 @@ def default_env_config(**overrides) -> dict[str, Any]:
         "annihilationFrac": 0.20,
         "minTotalLossForRatio": 12000,
         "teacherStyles": [0, 0],
+        "formationMode": "scenario",
         "builtinSides": [False, False],
         "reward": {"casualty": 1.0, "terrain": 0.2, "hold": 0.1, "terminal": 10.0},
         "grid": dict(DEFAULT_GRID),

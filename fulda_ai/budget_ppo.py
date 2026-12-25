@@ -22,16 +22,17 @@ from .env import EnvStepCmd, VecHeadlessEnv, default_env_config
 from .models.budget_policy import BudgetCommandModel, parameter_report_budget
 
 HALF_NORM = (0.02, 0.025)
-SCOPE_RADII = [0.0, 0.4, 1.5, 4.0]
+SCOPE_RADII = [0.0, 3.0, 10.0, 30.0]
 
 
 class BudgetJEPAHead(nn.Module):
     """Latent next-state + reward predictor (training-only JEPA auxiliary objective)."""
 
-    def __init__(self, hidden_size: int = 192):
+    def __init__(self, hidden_size: int = 192, order_dim: int = 5):
         super().__init__()
         self.hidden_size = hidden_size
-        self.action_proj = nn.Sequential(nn.Linear(7, hidden_size), nn.SiLU(), nn.Linear(hidden_size, hidden_size))
+        self.order_dim = order_dim
+        self.action_proj = nn.Sequential(nn.Linear(order_dim + 2, hidden_size), nn.SiLU(), nn.Linear(hidden_size, hidden_size))
         self.predictor = nn.Sequential(
             nn.Linear(hidden_size * 2, hidden_size * 2), nn.SiLU(),
             nn.Linear(hidden_size * 2, hidden_size), nn.SiLU(), nn.Linear(hidden_size, hidden_size),
@@ -39,15 +40,14 @@ class BudgetJEPAHead(nn.Module):
         self.pred_norm = nn.LayerNorm(hidden_size)
         self.reward_head = nn.Linear(hidden_size, 1)
 
-    @staticmethod
-    def action_summary(act: dict[str, torch.Tensor], cand_xy_norm: torch.Tensor) -> torch.Tensor:
-        # Mean active-slot summary of [order onehot(5), dst_x_norm, dst_y_norm] weighted by apply
+    def action_summary(self, act: dict[str, torch.Tensor], cand_xy_norm: torch.Tensor) -> torch.Tensor:
+        # Mean active-slot summary of [order onehot(order_dim), dst_x_norm, dst_y_norm] weighted by apply
         a = act["apply"]
         wsum = a.sum(dim=1, keepdim=True).clamp_min(1.0)
-        oh = F.one_hot(act["order"].long(), 5).float()
+        oh = F.one_hot(act["order"].long(), self.order_dim).float()
         cxy = cand_xy_norm.gather(1, act["dst"].long().unsqueeze(-1).expand(-1, -1, 2))  # [B,K,2] normalized coords
         vec = torch.cat([oh, cxy], dim=-1) * a.unsqueeze(-1)
-        return vec.sum(dim=1) / wsum  # [B, 7]
+        return vec.sum(dim=1) / wsum  # [B, order_dim+2]
 
     def forward(self, z_t: torch.Tensor, act_sum: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         a_emb = self.action_proj(act_sum)

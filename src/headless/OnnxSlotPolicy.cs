@@ -71,7 +71,8 @@ public sealed class OnnxSlotPolicy : IDisposable
             int scScope = ArgMax(scope, k * 4, 4);
             recs[o + 3] = (float)OrderPoints.ScopeRadiiKm[scScope];
             recs[o + 4] = ArgMax(duty, k * 6, 6);
-            recs[o + 5] = ArgMax(ord, k * 5, 5);
+            int nOrd = kCount > 0 ? ord.Length / kCount : 5;
+            recs[o + 5] = ArgMax(ord, k * nOrd, nOrd);
             recs[o + 6] = candDstX + doff[k * 2] * halfW;
             recs[o + 7] = candDstY + doff[k * 2 + 1] * halfH;
         }

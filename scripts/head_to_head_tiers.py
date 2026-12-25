@@ -25,7 +25,8 @@ def load_runner(ckpt: str | Path, device) -> BudgetPolicyRunner:
 
 
 def play_matchup(ck_a: str, ck_b: str, label_a: str, label_b: str, games: int = 24, num_envs: int = 12,
-                 max_seconds: int = 21600, decision_seconds: int = 300, seed_base: int = 920000) -> dict:
+                 max_seconds: int = 21600, decision_seconds: int = 600, seed_base: int = 920000,
+                 formation_mode: str = "scenario") -> dict:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ra = load_runner(ck_a, device)
     rb = load_runner(ck_b, device)
@@ -42,7 +43,7 @@ def play_matchup(ck_a: str, ck_b: str, label_a: str, label_b: str, games: int = 
                 cfg = default_env_config(seed=seed_base + r * 1000 + i * 31, cmdBudget=24,
                                          decisionSeconds=decision_seconds, maxSeconds=max_seconds,
                                          winHoldSeconds=21600, lossShareWin=0.30, minTotalLossForRatio=12000,
-                                         teacherStyles=[0, 0])
+                                         teacherStyles=[0, 0], formationMode=formation_mode)
                 cfg["modelSideA"] = ms_a
                 cfgs.append(cfg)
             obs = venv.reset(cfgs)

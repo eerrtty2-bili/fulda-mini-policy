@@ -153,7 +153,8 @@ def evaluate_budget_model(
     model, opponents: Sequence[int] = (0,), games_per_opponent: int = 8, num_envs: int = 8,
     max_seconds: int = 172800, decision_seconds: int = 120, win_hold_seconds: int = 21600,
     loss_share_win: float = 0.30, seed_base: int = 60000, threshold: float = 0.5, device=None,
-    cmd_budget: int = 24, venv=None,
+    cmd_budget: int = 24, venv=None, formation_mode: str = "scenario",
+    env_cmd_budget: int | None = None,
 ) -> dict[str, Any]:
     """Long-horizon evaluation on symmetric frontline (or scattered map start without sites)."""
     runner = BudgetPolicyRunner(model, device)
@@ -173,10 +174,10 @@ def evaluate_budget_model(
                 for i in range(num_envs):
                     ms = model_sides[i]
                     cfg = default_env_config(
-                        seed=seed_base + opp * 10000 + r * 100 + i, cmdBudget=cmd_budget,
+                        seed=seed_base + opp * 10000 + r * 100 + i, cmdBudget=env_cmd_budget or cmd_budget,
                         decisionSeconds=decision_seconds, maxSeconds=max_seconds,
                         winHoldSeconds=win_hold_seconds, lossShareWin=loss_share_win,
-                        teacherStyles=[opp, opp],
+                        teacherStyles=[opp, opp], formationMode=formation_mode,
                     )
                     cfg["teacherStyle0"] = opp if 0 == 1 - ms else 0
                     cfg["teacherStyle1"] = opp if 1 == 1 - ms else 0

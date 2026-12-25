@@ -1,0 +1,264 @@
+{
+  "schema_version": "3.1.0-flex-cmd",
+  "rules": {
+    "env_cmd_budget_default_cap": 5000,
+    "env_cmd_budget_range": [
+      1,
+      5000
+    ],
+    "model_proposal_slots": 512
+  },
+  "parameter_report": {
+    "total_with_value": 4376888,
+    "deploy_actor_no_value": 4376695,
+    "value_head_params": 193
+  },
+  "ppo": {
+    "iterations_done": 20,
+    "wall_s": 2139.4
+  },
+  "new_model_evals": {
+    "best_sp": {
+      "scenario": {
+        "wins": 12,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "mean_own_loss_share": 0.4729,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 39,
+        "mean_orders_per_decision": 30.75,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      },
+      "wide": {
+        "wins": 3,
+        "losses": 9,
+        "draws": 0,
+        "win_rate": 0.25,
+        "mean_own_loss_share": 0.5251,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 68,
+        "mean_orders_per_decision": 49.31,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      },
+      "scrambled": {
+        "wins": 5,
+        "losses": 7,
+        "draws": 0,
+        "win_rate": 0.4167,
+        "mean_own_loss_share": 0.5173,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 57,
+        "mean_orders_per_decision": 40.31,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      }
+    },
+    "final_sp": {
+      "scenario": {
+        "wins": 12,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "mean_own_loss_share": 0.4752,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 41,
+        "mean_orders_per_decision": 30.97,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      },
+      "wide": {
+        "wins": 6,
+        "losses": 6,
+        "draws": 0,
+        "win_rate": 0.5,
+        "mean_own_loss_share": 0.5099,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 65,
+        "mean_orders_per_decision": 46.86,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      },
+      "scrambled": {
+        "wins": 3,
+        "losses": 9,
+        "draws": 0,
+        "win_rate": 0.25,
+        "mean_own_loss_share": 0.5303,
+        "mean_game_hours": 6.0,
+        "max_orders_seen": 59,
+        "mean_orders_per_decision": 41.38,
+        "budget_K_model": 512,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        }
+      }
+    }
+  },
+  "old_24_evals": {
+    "scenario": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "mean_own_loss_share": 0.4766,
+      "mean_game_hours": 6.0,
+      "max_orders_seen": 24,
+      "mean_orders_per_decision": 19.84,
+      "budget_K_model": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      }
+    },
+    "wide": {
+      "wins": 5,
+      "losses": 7,
+      "draws": 0,
+      "win_rate": 0.4167,
+      "mean_own_loss_share": 0.5162,
+      "mean_game_hours": 6.0,
+      "max_orders_seen": 24,
+      "mean_orders_per_decision": 21.7,
+      "budget_K_model": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      }
+    },
+    "scrambled": {
+      "wins": 4,
+      "losses": 8,
+      "draws": 0,
+      "win_rate": 0.3333,
+      "mean_own_loss_share": 0.5219,
+      "mean_game_hours": 6.0,
+      "max_orders_seen": 23,
+      "mean_orders_per_decision": 20.54,
+      "budget_K_model": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      }
+    }
+  },
+  "chosen_new_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\cmd5000_v3\\best_sp.pt",
+  "chosen_new_tag": "best_sp",
+  "head_to_head_512_vs_24": [
+    {
+      "a_wins": 14,
+      "b_wins": 10,
+      "draws": 0,
+      "a_win_rate": 0.5833,
+      "a_mean_loss_share": 0.4969,
+      "mean_game_hours": 6.0,
+      "wall_s": 423.3,
+      "formation_mode": "scenario"
+    },
+    {
+      "a_wins": 11,
+      "b_wins": 13,
+      "draws": 0,
+      "a_win_rate": 0.4583,
+      "a_mean_loss_share": 0.4986,
+      "mean_game_hours": 6.0,
+      "wall_s": 357.6,
+      "formation_mode": "wide"
+    },
+    {
+      "a_wins": 9,
+      "b_wins": 15,
+      "draws": 0,
+      "a_win_rate": 0.375,
+      "a_mean_loss_share": 0.5187,
+      "mean_game_hours": 6.0,
+      "wall_s": 327.8,
+      "formation_mode": "scrambled"
+    }
+  ],
+  "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_cmd512_cap5000.onnx",
+  "onnx_int8": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_cmd512_cap5000.int8.onnx",
+  "onnx_meta": {
+    "onnx_size_mb": 17.089,
+    "max_abs_err": 0.0008544921875,
+    "onnx_cpu_full_200k_latency_s": 0.029,
+    "int8_size_mb": 5.245,
+    "int8_path": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v3\\fulda_cmd512_cap5000.int8.onnx"
+  },
+  "csharp_flex_verify": {
+    "load_info": {
+      "ok": true,
+      "side": 0,
+      "stateDim": 2048,
+      "budgetK": 512
+    },
+    "caps": {
+      "5000": {
+        "cap": 5000,
+        "model_orders_executed_per_step": [
+          40,
+          40,
+          37,
+          39
+        ],
+        "max_orders": 40,
+        "cap_respected": true
+      },
+      "100": {
+        "cap": 100,
+        "model_orders_executed_per_step": [
+          40,
+          40,
+          37,
+          39
+        ],
+        "max_orders": 40,
+        "cap_respected": true
+      },
+      "5000_repeat": {
+        "cap": 5000,
+        "model_orders_executed_per_step": [
+          40,
+          40,
+          37,
+          39
+        ],
+        "max_orders": 40,
+        "cap_respected": true
+      }
+    }
+  },
+  "replay": {
+    "mp4": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\promo\\replay_cmd5000.mp4",
+    "info": {
+      "mp4": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\promo\\replay_cmd5000.mp4",
+      "frames": 361,
+      "duration_s": 18.1
+    },
+    "chosen": {
+      "model_side": 0,
+      "result": "win",
+      "game_hours": 48.0,
+      "losses": [
+        44141,
+        49658
+      ],
+      "own_loss_share": 0.4706
+    }
+  },
+  "cap_stress_test": {
+    "synthetic_input_rows": 6000,
+    "cap_5000_executed": 5000,
+    "cap_100_executed": 100,
+    "note": "Direct C# test with 6000 distinct-soldier single-soldier commands: executed exactly 5000 when cmdBudget=5000, exactly 100 when cmdBudget=100. Default cmdBudget=5000 (range 1..5000)."
+  }
+}

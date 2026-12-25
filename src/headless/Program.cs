@@ -67,11 +67,15 @@ internal static class Program
                         var teacherSides = ReadIntList(req, "teacherSides");
                         var onnxSides = ReadIntList(req, "onnxSides");
                         float threshold = req.TryGetValue("threshold", out var th) && th.ValueKind == JsonValueKind.Number ? th.GetSingle() : 0.5f;
-                        int k = env.CmdBudget, need = k * OrderPoints.RecordWidth * 4;
+                        int defaultK = req.TryGetValue("externalK", out var ek) && ek.ValueKind == JsonValueKind.Number ? ek.GetInt32() : env.CmdBudget;
+                        var extKs = ReadIntList(req, "externalKs");
                         float[]? s0 = null, s1 = null;
                         int cursor = 0;
-                        foreach (int s in extSides)
+                        for (int ei = 0; ei < extSides.Count; ei++)
                         {
+                            int s = extSides[ei];
+                            int k = (ei < extKs.Count && extKs[ei] > 0) ? extKs[ei] : defaultK;
+                            int need = k * OrderPoints.RecordWidth * 4;
                             if (cursor + need > body.Length) throw new InvalidDataException("预算指令二进制长度不足");
                             var arr = new float[k * OrderPoints.RecordWidth];
                             Buffer.BlockCopy(body, cursor, arr, 0, need);

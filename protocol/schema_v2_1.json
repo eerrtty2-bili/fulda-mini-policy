@@ -8,8 +8,9 @@
     "n_entities": 200000,
     "per_side": 100000,
     "initial_personnel_per_side_approx": 100000,
-    "cmdBudget_default": 24,
-    "cmdBudget_range": [4, 64],
+    "cmdBudget_default": 5000,
+    "cmdBudget_range": [1, 5000],
+    "cmdBudget_decoupling_note": "Environment hard execution cap per decision is cmdBudget (configurable 1..5000, default 5000). Model proposal slot count (command_budget in model config, e.g. 24 or 512) is independent; C# executes at most cmdBudget of the submitted records. Teacher reference label tensor stays fixed at min(cmdBudget, 24) rows per side (see teacherRows header).",
     "rules": {
       "maxSeconds_default": 172800,
       "winHoldSeconds_default": 21600,
@@ -30,11 +31,11 @@
   },
   "budget_order_record": {
     "width": 8,
-    "fields": ["apply (0/1, <0.5 ignored)", "src_x_km", "src_y_km", "radius_km (0=nearest single soldier within 6km, else circle radius; env clamps 0..8)", "duty_filter (0 Inf, 1 Armor, 2 Recon, 3 Command, 4 Support, 5 All)", "order_type (0 Move, 1 Hold, 2 ScoutMove, 3 Reserve/Rally, 4 Stop)", "dst_x_km", "dst_y_km"],
+    "fields": ["apply (0/1, <0.5 ignored)", "src_x_km", "src_y_km", "radius_km (0=nearest single soldier within 6km, else circle radius; env clamps 0..32km)", "duty_filter (0 Inf, 1 Armor, 2 Recon, 3 Command, 4 Support, 5 All)", "order_type (0 Move, 1 Hold, 2 ScoutMove, 3 Reserve/Rally, 4 Stop, 5 Attack: snap dst to nearest enemy within 14km and use MassOrder.Attack)", "dst_x_km", "dst_y_km"],
     "hard_guarantees": [
-      "At most cmdBudget (K) command records executed per side per decision moment.",
+      "At most cmdBudget (configurable 1..5000, default 5000) command records executed per side per decision moment, regardless of how many proposal rows the model emits.",
       "A single entity receives at most one command per decision moment (claimStamp serial deduplication).",
-      "scope_radii_km = [0.0, 0.4, 1.5, 4.0]"
+      "scope_radii_km = [0.0, 3.0, 10.0, 30.0]"
     ]
   },
   "model": {

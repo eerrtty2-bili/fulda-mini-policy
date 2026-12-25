@@ -29,8 +29,9 @@ from fulda_ai.models.budget_policy import BudgetCommandModel  # noqa: E402
 
 
 def record_budget_matches(ckpt_path: Path, num_matches: int = 4, max_seconds: int = 172800,
-                          decision_seconds: int = 300, win_hold: int = 21600, loss_share: float = 0.30,
-                          record_cap_seconds: int = 43200) -> list[dict[str, Any]]:
+                          decision_seconds: int = 600, win_hold: int = 21600, loss_share: float = 0.30,
+                          record_cap_seconds: int = 43200, formation_mode: str = "scrambled",
+                          opp_style: int = 1, seed_base: int = 0, env_cmd_budget: int | None = None) -> list[dict[str, Any]]:
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     model = BudgetCommandModel(ck["model_config"])
     model.load_state_dict(ck["model_state"])
@@ -43,9 +44,10 @@ def record_budget_matches(ckpt_path: Path, num_matches: int = 4, max_seconds: in
     matches: list[dict[str, Any]] = []
     try:
         model_sides = [i % 2 for i in range(num_matches)]
-        cfgs = [default_env_config(seed=720100 + i * 53, cmdBudget=k_budget, decisionSeconds=decision_seconds,
+        sb = seed_base if seed_base > 0 else int(time.time() * 1000) % 90000000 + 1000000
+        cfgs = [default_env_config(seed=sb + i * 977, cmdBudget=env_cmd_budget or k_budget, decisionSeconds=decision_seconds,
                                    maxSeconds=max_seconds, winHoldSeconds=win_hold, lossShareWin=loss_share,
-                                   teacherStyles=[0, 0]) for i in range(num_matches)]
+                                   teacherStyles=[opp_style, opp_style], formationMode=formation_mode) for i in range(num_matches)]
         obs = venv.reset(cfgs)
         snaps: list[list[dict[str, Any]]] = [[] for _ in range(num_matches)]
         finished = [False] * num_matches
@@ -94,6 +96,8 @@ def record_budget_matches(ckpt_path: Path, num_matches: int = 4, max_seconds: in
                     matches.append({
                         "match_idx": i, "model_side": ms, "result": result, "winner": w,
                         "ticks": r.info["ticks"], "game_hours": round(r.info["ticks"] / 3600.0, 2),
+                        "formation_mode": formation_mode, "opp_style": opp_style,
+                        "env_cmd_budget": env_cmd_budget or k_budget,
                         "losses": prev_losses[i], "own_loss_share": round((l0 if ms == 0 else l1) / tot_l, 4),
                         "reason": reason, "snaps": snaps[i], "budget_K": k_budget,
                     })
@@ -116,9 +120,11 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
     # Viewport fitted to initial spread
     s0_arr = np.array(match["snaps"][0]["pts"])
     xs, ys = s0_arr[:, 0], s0_arr[:, 1]
-    cx, cy = float(np.median(xs)), float(np.mean(ys))
-    side_km = 155.0
-    x_min, y_min = cx - side_km / 2, max(0.0, min(45.0, cy - side_km / 2))
+    cx, cy = float(np.median(xs)), float(np.median(ys))
+    span = max(float(np.percentile(xs, 97) - np.percentile(xs, 3)), float(np.percentile(ys, 97) - np.percentile(ys, 3)))
+    side_km = max(155.0, min(200.0, span * 1.12))
+    x_min = max(0.0, min(200.0 - side_km, cx - side_km / 2))
+    y_min = max(0.0, min(200.0 - side_km, cy - side_km / 2))
 
     def to_px(x: float, y: float) -> tuple[float, float]:
         return (MAP_X0 + (x - x_min) / side_km * MAP_PX, MAP_Y0 + (y - y_min) / side_km * MAP_PX)
@@ -146,8 +152,8 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
                   "-pix_fmt", "yuv420p", str(out_mp4)]
     proc = subprocess.Popen(cmd_ffmpeg, stdin=subprocess.PIPE)
 
-    order_colors = {0: (56, 214, 232), 1: (245, 180, 69), 2: (110, 230, 130), 3: (190, 130, 245), 4: (150, 150, 160)}
-    order_names = {0: "机动", 1: "守备", 2: "侦察", 3: "后方集结", 4: "停止"}
+    order_colors = {0: (56, 214, 232), 1: (245, 180, 69), 2: (110, 230, 130), 3: (190, 130, 245), 4: (150, 150, 160), 5: (255, 96, 64)}
+    order_names = {0: "机动", 1: "守备", 2: "侦察", 3: "后方集结", 4: "停止", 5: "进攻"}
 
     S = len(match["snaps"])
     n_anim = max(1, (S - 1)) * sub_per_step + 1
@@ -196,7 +202,7 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
         # Draw budget order arrows from model's issued K records at this interval
         m_act = np.array(s0["m_act"])
         arrow_cnt = 0
-        for row in m_act:
+        for row in m_act[:160]:
             if row[0] < 0.5:
                 continue
             order_t = int(row[5])
@@ -219,11 +225,11 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
         # Legend bottom of map
         draw.rounded_rectangle([MAP_X0 + 10, MAP_Y0 + MAP_PX - 40, MAP_X0 + 880, MAP_Y0 + MAP_PX - 6], radius=8, fill=(7, 16, 23, 220))
         lx = MAP_X0 + 20
-        for ot in (0, 1, 2, 3):
+        for ot in (0, 1, 2, 3, 5):
             col = order_colors[ot]
-            draw.line([(lx, MAP_Y0 + MAP_PX - 23), (lx + 22, MAP_Y0 + MAP_PX - 23)], fill=col + (255,), width=3)
-            draw.text((lx + 27, MAP_Y0 + MAP_PX - 34), order_names[ot], font=font(15, True), fill=(230, 240, 245))
-            lx += 125
+            draw.line([(lx, MAP_Y0 + MAP_PX - 23), (lx + 20, MAP_Y0 + MAP_PX - 23)], fill=col + (255,), width=3)
+            draw.text((lx + 25, MAP_Y0 + MAP_PX - 34), order_names[ot], font=font(14, True), fill=(230, 240, 245))
+            lx += 108
         draw.text((lx + 8, MAP_Y0 + MAP_PX - 34), "点=抽样兵员位置", font=font(15, False), fill=(185, 205, 215))
 
         # Right HUD
@@ -232,15 +238,18 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
         draw.text((RX + 8, 80), f"方案C改件 · 非LLM · {m_str} 参数", font=font(20, True), fill=(56, 214, 232))
 
         draw.rounded_rectangle([RX + 8, 118, W - 24, 164], radius=10, fill=(20, 48, 66) if ms_side == 0 else (64, 24, 26))
-        draw.text((RX + 22, 127), f"模型接管：{'蓝方(西)' if ms_side == 0 else '红方(东)'} · 对手：预算脚本老师", font=font(19, True), fill=(245, 180, 69))
+        opp_lbl = {0: "均衡老师", 1: "强攻老师(进攻令)", 2: "守备老师"}.get(int(match.get("opp_style", 0)), "脚本老师")
+        draw.text((RX + 22, 127), f"模型接管：{'蓝方' if ms_side == 0 else '红方'} · 对手：{opp_lbl}", font=font(18, True), fill=(245, 180, 69))
 
         # Budget box prominent
         draw.rounded_rectangle([RX + 8, 180, W - 24, 272], radius=12, fill=(16, 38, 50), outline=(56, 214, 232), width=2)
-        draw.text((RX + 20, 188), f"单时刻指令预算：{arrow_cnt} / {budget_K} 条", font=font(23, True), fill=(245, 180, 69))
+        real_act = int(s0.get("active_orders", arrow_cnt))
+        env_cap = int(match.get("env_cmd_budget", budget_K))
+        draw.text((RX + 20, 188), f"提案指令：{real_act} 条 · 硬上限 {env_cap}", font=font(21, True), fill=(245, 180, 69))
         draw.rectangle([RX + 20, 226, W - 44, 240], fill=(32, 56, 70))
-        fill_w = int((W - 64 - RX) * min(1.0, arrow_cnt / max(1, budget_K)))
+        fill_w = int((W - 64 - RX) * min(1.0, real_act / max(1, min(env_cap, max(budget_K, 1)))))
         draw.rectangle([RX + 20, 226, RX + 20 + fill_w, 240], fill=(56, 214, 232))
-        draw.text((RX + 20, 246), "最细半径 0 可精确指挥到单兵；一条命令严格只占 1 条预算", font=font(14, False), fill=(175, 205, 215))
+        draw.text((RX + 20, 246), f"模型提案槽 {budget_K} 个 · 上限可调(≤5000) · 画面箭头抽样", font=font(14, False), fill=(175, 205, 215))
 
         # Casualties & suppression ratio
         l0, l1 = s0["losses"]
@@ -266,7 +275,8 @@ def render_budget_video(match: dict[str, Any], ckpt_path: Path, out_mp4: Path, s
         game_sec_per_frame = (s1["ticks"] - s0["ticks"]) / sub_per_step if (s1["ticks"] - s0["ticks"]) > 0 else 300.0 / sub_per_step
         game_min_per_real_sec = game_sec_per_frame * fps / 60.0
         draw.rounded_rectangle([RX + 8, 496, W - 24, 580], radius=10, fill=(16, 32, 42))
-        draw.text((RX + 20, 506), f"正式规则上限48h · 本局时长 {match['game_hours']:.2f}h", font=font(17, True), fill=(225, 240, 245))
+        fm_lbl = {"scenario": "标准战线", "wide": "宽域分散", "scrambled": "全图打散"}.get(match.get("formation_mode", "scenario"), "随机阵型")
+        draw.text((RX + 20, 506), f"阵型：{fm_lbl} · 本局时长 {match['game_hours']:.1f}h", font=font(17, True), fill=(225, 240, 245))
         draw.text((RX + 20, 538), f"回放时间压缩：1 现实秒 ≈ {game_min_per_real_sec:.0f} 游戏分钟", font=font(16, False), fill=(56, 214, 232))
 
         draw.text((RX + 8, 602), "图例与说明", font=font(19, True), fill=(180, 205, 215))
