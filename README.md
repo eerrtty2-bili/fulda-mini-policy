@@ -1,127 +1,112 @@
 # 富尔达微型指挥脑 · Fulda Mini Policy
 
-![Banner](promo/01_github_banner.png)
+![Banner v2](promo/v2/v2_01_banner.png)
 
-🎬 **上帝视角实战回放视频（MP4）**：[点击观看 / 下载 replay_v1.mp4](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/download/v1.0.0/replay_v1.mp4)（45 秒，含山体阴影真实地形、军标推进、战损与模型实时指令 HUD）
+> **只用 4.28M 参数的非 LLM 决策网络，在 20 万兵员规模的实时兵棋里和玩家/脚本对抗。**
+> 全量兵员输入、注意力自主取舍读取；单时刻最多下达 **24 条指令**（环境硬约束），最细可精确指挥到**单个兵员**；不画目标点，模型自己根据高程、坡度、掩体判断有利地形。
 
-📦 **模型权重与回放下载页（GitHub Release v1.0.0）**：[Releases 页面](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/tag/v1.0.0)（含 ONNX fp32、INT8 量化模型与回放视频）
+🎬 **v2 上帝视角实战回放视频**：[replay_v2.mp4（Release v2.0.0）](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/download/v2.0.0/replay_v2.mp4)
 
-> **只用 3.88M 参数的非 LLM 决策网络，学习指挥 20 万兵员规模的实时兵棋。**
-> 把 MiniMind 的 Transformer 骨架剥离词表改造为纯决策模型，结合 Gated DeltaNet 循环记忆与可剥离的 JEPA 辅助预测；先在 C# 无头仿真里模仿脚本老师（BC），为后续自博弈强化学习打底，最终导出 ONNX / INT8 直接嵌回游戏做可调难度 AI 对手。
+📦 **模型下载（GitHub Release v2.0.0）**：[Releases 页面](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/tag/v2.0.0)
+- 仓库内轻量模型：`models/v2/` 下有三档 INT8 模型（每档约 4.9 MiB）与困难档 FP32 模型（17.5MB）。
+- Release `v2.0.0` 附件包含全部三档 FP32 + INT8 ONNX、回放视频 `replay_v2.mp4` 与评测报告 JSON。
 
-## 核心特点
+## v2 三档人机难度（实测，不是同一模型硬调参数）
 
-- **极小参数量**：默认 `c_base` 部署策略网络实测 **3,880,010 参数（3.88M）**（另提供 `c_tiny` 1.34M、`c_large` 13.74M 预设），远低于 18M 目标上限。导出的 ONNX 配合 INT8 量化后仅数 MB，普通 CPU 即可实时推理。
-- **全量输入，模型自己决定读谁**：输入接口把全部 **200,000 个兵员实体**送入模型（不做硬编码距离删减），模型内部用「全局注意力汇聚保底宏观态势 + 上下文条件路由器自选 Top-K=512 精读」的方式分配注意力，避免 20 万 × 20 万 注意力爆炸。
-- **为纯决策改造，而非文本生成**：去掉 LLM 词表、位置自回归解码和因果掩码；复用 MiniMind 的 RMSNorm、GQA+QK-Norm、SwiGLU 组件，加入跨决策步的 Gated DeltaNet 循环状态记忆（跟踪“几分钟前派谁去哪、情报多久没更新”）。动作直接输出离散指令类型（机动/守备等）与据点指针选择（Pointer 分类）：机动时直接取所选据点的精确坐标下发，避免大尺度连续坐标回归造成的落点偏差。
-- **适度引入 JEPA**：训练期附加一个小型潜空间预测头 + EMA 目标编码器（`jepa_weight=0.1`），用“当前态势 + 动作”预测下一步态势潜向量；推理部署时整个剥离，不占部署参数。项目提供同预算开关对照实验。
-- **游戏与模型共同演化友好**：版本化观测/动作契约（`protocol/schema_v1.json`）、预留扩展特征槽、`load_compatible_weights` 权重局部切片热扩展（加特征列/新指令不丢旧行为），轨迹与 checkpoint 绑定 `rules_hash` 与游戏 `commit`。
-- **零 WPF 依赖训练、可嵌回 WPF 部署**：训练用 C# 无头进程（stdio 二进制帧协议）通过链接编译引用本地游戏仿真源码；游戏端推理类 `OnnxSlotPolicy.cs` 只依赖 `Microsoft.ML.OnnxRuntime` 与普通数组，可直接搬进桌面游戏项目。
+三档是训练中不同阶段/强度评测选出的**独立权重 checkpoint**：
 
-![Architecture](promo/03_architecture.png)
-
-## 参数量直观对比
-
-![Parameter comparison](promo/02_param_compare.png)
-
-> 图中只对比参数数量级（对数轴）。文本 LLM 与本决策模型任务不同，不比文本能力；本模型指标均由代码 `parameter_report` 实测统计。
-
-
-### 同预算对照实验（方案 C 开 JEPA 0.1 vs 关 JEPA 0.0）
-
-同初始化种子、同训练样本顺序、同一留出验证集；各 300 次梯度更新 × 12 样本 = 3,600 决策样本（折合 60 小时游戏时间示范）。
-
-| 配置 | 验证指令准确率 | 位置类目标误差 | 对均衡老师得分率 | 对强攻老师得分率 |
+| 档位 | 6h 窗口基准胜率（12局） | 6h 窗口己方平均战损占比 | 新种子 12h 窗口胜率（12局） | 新种子 12h 己方平均战损占比 |
 |---|---:|---:|---:|---:|
-| 方案 C + JEPA 0.1 | 99.00% | 9.56 km | 0.75 | 0.00 |
-| 方案 C（JEPA=0） | 99.00% | 8.39 km | 0.75 | 0.00 |
+| 简单 easy | 16.7% | 53.4% | 8.3% | 54.8% |
+| 普通 medium | 33.3% | 51.4% | 25.0% | 50.9% |
+| 困难 hard | 50.0% | 49.3% | 16.7% | 51.8% |
 
-选出更优配置用于 v1：**A_jepa_0.1**。
-![A/B comparison](promo/04_ab_comparison.png)
+困难档（hard）在**完整 48h 官方规则**（上限 48h、7:3 战损压制且总减员 ≥1.2 万、歼灭 ≤20%、有利地形 6h 保持，独立种子 12 局）下：
+- 战绩：**2 胜 0 平 10 负**（胜率 16.7%）
+- 局均游戏时长：**48.00 游戏小时**
+- 己方平均战损占比：**53.76%**（50% 为完全均势交换比）
+- 终局原因分布：`time_cap_exchange_ratio=12`
 
----
+![Difficulty Ladder](promo/v2/v2_05_difficulty_ladder.png)
+![Scorecard](promo/v2/v2_04_scorecard.png)
 
-### 第一版模型 v1（独立确认种子集实测，从未参与训练或选模型）
+> **如实说明**：所有成绩均为自动对局实测（每组 12 或 24 局，样本量有限，存在统计波动），对手是内置脚本老师或模型两两对战，**不是对人类玩家的胜率**。12h/48h 窗口下多数对局没有触发 7:3 压制或 6h 阵地提前胜，而是打满窗口按超时战损交换比判胜（0:1 小差定胜负）；模型对脚本老师的己方平均战损占比在 50%–54% 区间（接近均势消耗），对 BC 基线的直接对战则能稳定占优（见下表）。规则参数（`lossShareWin`、`minTotalLossForRatio`、`winHoldSeconds`、`maxSeconds`）均可在环境 Reset 时调整。
 
-- 架构：方案 C（MiniMind 改件去词表 + DeltaNet 循环记忆 + 据点指针分类头），部署策略参数实测 **3,880,010**（约 3.88M）
-- 训练方式：以单老师脚本（`script:0` 均衡型）行为克隆（BC）冷启动；动作输出离散指令（机动/守备）+ 据点指针分类，机动直接落所选据点的精确坐标。
-- 模型文件：[`models/fulda_bot_v1.onnx`](models/fulda_bot_v1.onnx)（fp32）与 [`models/fulda_bot_v1.int8.onnx`](models/fulda_bot_v1.int8.onnx)（INT8）
-- 验证集模仿：指令准确率 99.83%，据点指针选择准确率 100.00%
+### 两两直接对战证据（困难/普通档强度关系）
 
-| 对手（独立新种子集，每对手 8 局，先后手各半） | 局数 | 胜 | 平 | 负 | 胜率 | 得分率（胜+0.5平）/总局数 |
-|---|---:|---:|---:|---:|---:|---:|
-| 均衡脚本老师 | 8 | 3 | 0 | 5 | 37.5% | 0.38 |
-| 强攻脚本老师 | 8 | 6 | 0 | 2 | 75.0% | 0.75 |
-| 防守脚本老师 | 8 | 4 | 0 | 4 | 50.0% | 0.50 |
-| **确认集合计** | **24** | **13** | **0** | **11** | **54.2%** | **0.54** |
+在同一 6h 窗口、每组 24 局（先后手各半）下让各候选模型**直接互相对阵**（而非只打第三方脚本老师）：
 
-补充选模型种子集（16 局）合计：10 胜 6 负（得分率 0.62）。
+| 对阵双方 | 比分（左方胜 : 右方胜） | 左方胜率 | 左方平均战损占比 |
+|---|---:|---:|---:|
+| 困难 hard（PPO 第24轮） vs 普通 medium(BC) | 15 : 9 | 62.5% | 47.9% |
+| PPO 第20轮 vs 普通 medium(BC) | 15 : 9 | 62.5% | 50.0% |
+| PPO 第12轮 vs 普通 medium(BC) | 12 : 12 | 50.0% | 49.2% |
+| 简单 easy vs 普通 medium(BC) | 7 : 17 | 29.2% | 51.9% |
 
-**如实局限说明**：v1 闭环战术收敛为“持续向选中据点机动突进”（Move 指令占比约 100%，因 Move 终点是据点精确中心，单位会开进并留在占领圈内；独立的 Defend 指令使用很少）。因此预设中针对“指令种类多样性”的布尔检查标记为 `false`（原始 JSON 如实保留未改），但胜负实战指标在独立新种子上达到：对 `script:0` 得分率 ≥0.35、对 `script:1` 得分率 ≥0.40。后续计划用自博弈 PPO 丰富战术动作多样性并冲击更高难度对手。
+![Head to head](promo/v2/v2_06_head_to_head.png)
 
-![v1 Scorecard](promo/05_v1_scorecard_poster.png)
+## 核心设计：小参数量怎么指挥 20 万人
 
+![Architecture](promo/v2/v2_03_architecture.png)
 
-## 与 GitHub 现有项目的区别（如实说明）
+![Parameter Compare](promo/v2/v2_02_param_compare.png)
 
-GitHub 上“侧重小参数模型做游戏决策”**有相近方向，并非无人做过**：
-
-| 项目 | 规模/形态 | 与本项目的关系 |
-|---|---|---|
-| [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | 64M 级从零训练的小语言模型（含更多小模型分支） | 本项目借用其模型组件思想，但去掉词表改作纯决策网络 |
-| [Farama-Foundation/MicroRTS](https://github.com/Farama-Foundation/MicroRTS) / [MicroRTS-Py](https://github.com/Farama-Foundation/MicroRTS-Py) | 极简小网格 RTS 强化学习环境（如 8×8），通常配小型 CNN/MLP 策略 | 经典小策略 RL 基准；本项目场景是 20 万兵员连续地图分层兵棋，非小棋盘 |
-| [kachayev/gym-microrts-paper-sb3](https://github.com/kachayev/gym-microrts-paper-sb3)、[mathisdelsart/microrts-drl-uecd](https://github.com/mathisdelsart/microrts-drl-uecd) | microRTS 上的 PPO / U-Net+实体 Transformer 策略 | 同是小网络 PPO 思路，但状态空间与实体规模差异很大 |
-| [Panopticon-AI-team/panopticon](https://github.com/Panopticon-AI-team/panopticon) | 兼容 RL 智能体的兵棋推演平台 | 平台侧相近，非本模型架构 |
-| [swanwickk/dahetaotao-ai](https://github.com/swanwickk/dahetaotao-ai) | 六角格兵棋的 **97k 参数**单元图注意力 + 自博弈框架 | 同样主打超小参数兵棋网络（甚至更小的 97k 参数，含搜索前瞻），六角格棋类规则与本项目连续实时兵棋不同 |
-
-**本项目的差异化组合**：把 MiniMind 组件去词表化做纯策略骨架 + DeltaNet 循环记忆 + 训练期 JEPA 潜空间辅助损失，在 **20 万实体、分层席位、有报告延迟的连续地图兵棋**里做“全量输入、自选读取”，从脚本 BC 冷启动到自博弈，并以 ONNX 嵌回自研 Windows 游戏。我们不宣称“小模型玩游戏”这个概念首创，欢迎交流指正。
-
-## 目录结构
-
-- `fulda_ai/`：Python 侧协议、并行环境池、方案 C 模型与 JEPA 模块、BC/PPO、ONNX 导出、Elo/闭环/规则扰动评测
-- `src/headless/`：C# 无头训练环境（纯 C# 高程/陆海解码脱离 WPF）与可复用到游戏主程序的 `OnnxSlotPolicy.cs`
-- `protocol/schema_v1.json`：版本化观测/动作特征契约（逐维定义）
-- `configs/`：模型预设、BC / PPO 配置与冻结基准清单
-- `models/`：第一版 v1 模型 ONNX（fp32 与 INT8）及参数/对齐元数据（训练完成后更新）
-- `results/`：A/B 对照结果与 v1 实战确认数据
-- `promo/`：宣传图与一键生成脚本
-- `docs/`：详细设计文档
+- **参数量极小**：部署 actor 实测 **4,282,806 参数（4.28M）**，比 18M 目标上限小 4 倍多；无 LLM 词表、无文本解码器。INT8 量化后单个 ONNX 文件约 4.89 MiB，纯 CPU 即可跑（实测 CPU 单次全量 20 万单位前向约 28ms）。
+- **全量输入 + 自主注意力取舍**：全部 200,000 个兵员实体特征都输入模型（40 维/人，含兵种、地形坡度、兵种通行速率、暴露度、局部兵力比、时间比例、昼夜节律），前端用可学习路由自选 Top-512 精读 + 16 个全局摘要保底宏观态势，配合交叉注意力与 DeltaNet 循环记忆跟踪跨决策态势。
+- **单时刻硬预算 K=24 + 单兵级精度**：模型并行提出 24 条候选指令，环境侧硬性截断最多执行 24 条，并用 `claimStamp` 保证一个兵员在同一时刻只接一条命令。作用半径 4 档：`0km` 精确点名单兵，其余为 0.4 / 1.5 / 4.0 km 区域。每条命令还有兵种过滤（6 类）与指令类型（机动 / 守备 / 侦察 / 后方集结 / 停止）。
+- **地形判断而非人工标点**：输入给模型的是 256 个均匀分布的中性候选网格的地形特征，不包含“任务目标点”标签；模型用指针注意力自己挑源位置和目标位置。
+- **训练期适度引入 JEPA**：PPO 阶段外挂一个轻量潜变量预测头，用“当前潜向量（截断梯度）+ 动作摘要”预测 EMA 目标编码器的下一步潜向量与奖励（权重 0.05）。只训练预测器不干扰策略主干，部署导出时整个剥离，不占任何推理参数。
+- **PPO 稳定性设计**：对 24 个指令槽分别计算重要性比率 `ratio_k` 做截断（避免 24 槽 logp 连乘导致比率爆炸）；分类头统一加 τ=25 探索温度（ rollout 与 logp 计算一致，保持严格 on-policy，推理端 argmax 不受影响）解决 BC 极尖锐 logits 探索死锁；全批量梯度累积后只迈 1–2 步优化器更新并做实测 KL 早停；价值损失与 JEPA 损失在共享特征处截断，避免辅助任务扭曲策略主干；对手池混合脚本老师与历史策略 ONNX 快照自博弈。
 
 ## 仓库组成（游戏与模型一体两面）
 
-本仓库**同时包含兵棋游戏源码**（`game/` 目录，即《静默走廊》Windows C# 桌面版源码）与模型训练/部署代码：
+- `game/pc/`：《静默走廊 / 冲击富尔达》C# / WPF 桌面游戏源码（含剧本 JSON、规则 JSON、地图生成脚本；省略数百 MB 高程瓦片与编译产物，可用 `game/pc/build_maps.py` 生成或从本地发行版 `数据/地图` 复制）。
+- `src/headless/`：C# 无头训练/推理环境（`FuldaHeadless.csproj` 默认引用 `../../game/pc/` 链接编译游戏源码；`OnnxSlotPolicy.cs` 只依赖 `Microsoft.ML.OnnxRuntime`，可直接嵌进游戏做 CPU 单线程推理，支持按难度加载 easy/medium/hard ONNX）。
+- `fulda_ai/`：Python 侧协议、并行环境池、模型定义、行为克隆（`budget_train.py`）、PPO + 自博弈池 + JEPA（`budget_ppo.py`）、评测与导出脚本。
+- `protocol/schema_v2_1.json`：v2.1 观测维度、8 字段指令记录格式、胜负规则硬保证的完整契约（v1 契约保留在 `schema_v1.json`）。
+- `models/v1`（根 `models/` 下）与 `models/v2/`：两代模型权重；`results/`：各版本评测原始 JSON。
+- `tests/`：协议、模型、ONNX 导出与 C# 运行时对齐测试（`pytest` 验证）。
 
-- `game/pc/`：游戏 C# / WPF 源码、剧本 `Scenarios/*.json`、规则 `Data/central-europe.json`、构建发布脚本 `build_maps.py` / `publish.ps1`、构建说明 `README.md` 与 `游玩说明.md`。为控制仓库体积，**省略了数百 MB 的高程二进制瓦片 `Assets/height-*.bin.gz` 和发行编译目录 `bin/obj`**，仅保留小底图 `Assets/world.png`、`Assets/region.png`；地图素材可用 `game/pc/build_maps.py` 重新生成，或从本地已有发行版的 `数据/地图` 复制。
-- `src/headless/`：无头训练环境。`FuldaHeadless.csproj` 默认通过 `../../game/pc/` 链接编译仓库内游戏仿真源码（也可构建时传 `-p:FuldaGamePcDir="你的路径"` 覆盖）。
-- `models/`：第一版模型 ONNX（fp32 与 INT8）及元数据（大文件另附在 GitHub Release `v1.0.0` 中）。
-- `promo/`：宣传图与上帝视角实战回放相关说明（回放视频放在 GitHub Release 里直接下载/播放）。
+## 构建与复现
 
-`prepare_runtime.py` 会把规则/剧本 JSON 和底图准备好到 `runtime/数据`，若本机已有游戏发行版目录，`--src-data` 指向其 `数据` 目录即可自动硬链接高程瓦片。
-
-## 复现与使用说明
-
-克隆本仓库后直接指向仓库内 `game/pc` 构建无头环境（准备好地图高程数据后）：
+环境要求：.NET 10 SDK、Python 3.11+（PyTorch / onnx / onnxruntime / numpy）、有 GPU 更好（BC 与 PPO 的策略训练在 GPU 上，环境物理仿真在 CPU 多进程上）。
 
 ```powershell
+# 1. 编译无头环境（模型训练不需要 WPF 桌面程序启动）
 dotnet publish src/headless/FuldaHeadless.csproj -c Release -o runtime/程序 -p:FuldaGamePcDir="game/pc"
-# 或者构建已包含默认相对路径时直接：
-dotnet publish src/headless/FuldaHeadless.csproj -c Release -o runtime/程序
-```
 
-准备好游戏数据目录（规则 `central-europe.json`、世界底图与高程瓦片）后：
+# 2. 准备规则/剧本与高程瓦片数据到 runtime/数据（若已有游戏发行版数据目录）
+python scripts/prepare_runtime.py --src-data "你的游戏发行版/数据"
 
-```powershell
+# 3. 单元测试
 python -m pip install -r requirements.txt
-python -m pytest tests -q                     # 无训练单元测试
+python -m pytest tests -q
 
-# 阶段 1：脚本模仿学习冷启动（BC），可开关 JEPA 对照
-python -m fulda_ai.train_bc --config configs/bc.yaml --jepa-weight 0.1 --out-dir runs/bc_jepa
+# 4. 阶段一：预算指令行为克隆冷启动（约 13 分钟 GPU）
+python -c "from fulda_ai.budget_train import run_budget_bc, make_budget_config; run_budget_bc({'model': make_budget_config(24), 'device': 'cuda', 'num_envs': 12, 'minibatch_size': 6, 'max_updates': 600, 'decision_seconds': 300, 'env_max_seconds': 172800, 'env_win_hold': 21600, 'out_dir': 'runs/bc_v2', 'val_cache': 'runs/bc_v2_val.npz'})"
 
-# 导出 ONNX + INT8 并做数值对齐检查
-python -m fulda_ai.export_onnx --checkpoint runs/bc_jepa/ckpt_last.pt --out models/export.onnx --int8
+# 5. 阶段二：PPO + 自博弈池 + JEPA 强化（scripts/launch_v23_ppo.py 为完整配置示例）
+python -m scripts.launch_v23_ppo
 ```
 
-**关于训练时 CPU 高、GPU 利用率低的现象**：这是架构特性而非故障。20 万兵员的移动、地形寻路和交战解算在 C# CPU 端并行跑（多开 `FuldaHeadless.exe` 吃满 CPU 核），而部署策略只有约 3.88M 参数，GPU 每批只需几十到一百毫秒计算（实测 GPU 利用率呈脉冲式，2 秒窗口均值约 13%、瞬时峰值可达 70%+）。环境仿真吞吐决定了整体训练吞吐。
+**关于训练时“CPU 满、GPU 利用率低”**：这是兵棋仿真负载的正常现象。20 万实体移动与交战在 C# CPU 多进程上跑满物理核；4.28M 参数的策略在 GPU 上每个决策步只占几十到几百毫秒（脉冲式使用）。我们已经为 CPU 仿真做了两项提速：对受控单位跳过每帧重型折线重规划、减少手动单位的自动重扫描，仿真吞吐从约 428 提升到约 1690 游戏秒/现实秒。
+
+## 与 GitHub 现有项目的区别（如实说明）
+
+GitHub 上有“小参数模型做决策”的相关工作，但侧重不同（本仓库重点是**极小参数纯决策网络的训练与嵌入兵棋**）：
+
+| 项目 | 规模/形态 | 与本项目的关系 |
+|---|---|---|
+| [jingyaogong/minimind](https://github.com/jingyaogong/minimind) | 26M~64M 级从零训练的小语言模型 | 本项目借鉴其轻量骨架组件思想，去掉词表改作纯决策网络 |
+| [Farama-Foundation/MicroRTS](https://github.com/Farama-Foundation/MicroRTS) 及 UECD / SB3 衍生项目 | 8×8 等小网格 RTS 强化学习基准，配小型 CNN/MLP 策略 | 小模型 RL 训练同类思路；本场景是 20 万兵员连续地图分层兵棋与有限指令预算 |
+| [Panopticon-AI-team/panopticon](https://github.com/Panopticon-AI-team/panopticon) | 兼容 RL 智能体的兵棋推演平台 | 平台侧相近，非本模型架构 |
+| [swanwickk/dahetaotao-ai](https://github.com/swanwickk/dahetaotao-ai) | 六角格兵棋的 **97k 参数**图注意力 + 自博弈 | 同样主打超小参数兵棋网络（参数甚至更小），规则为六角格离散棋类 |
+
+本项目差异点：把 20 万实体的全量观测压成极小的 4.28M 纯决策网络，用**单时刻有限指令预算 + 单兵到区域连续半径 + 无预标目标点 + 战损压制长局**做训练和嵌入自研游戏。不宣称首创“小模型玩游戏”，欢迎交流指正。
+
+## 历史版本 v1（存档）
+
+v1 是第一代 3.84M 据点指针模型，模型与报告保留在 `models/` 根目录与 `results/`，回放视频在 [Release v1.0.0](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/tag/v1.0.0)。v2 在动作表达（单兵级预算指令）、地形自主选择、长局规则与 PPO 自博弈上整体取代了 v1。
 
 ## License
 

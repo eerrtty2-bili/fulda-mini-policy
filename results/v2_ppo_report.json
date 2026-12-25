@@ -1,0 +1,4019 @@
+{
+  "schema_version": "2.1.0",
+  "rules": {
+    "max_game_hours": 48,
+    "favorable_hold_hours": 6,
+    "suppression_loss_share": 0.3,
+    "min_total_loss_for_ratio": 12000,
+    "annihilation_frac": 0.2
+  },
+  "parameter_report": {
+    "total_with_value": 4282999,
+    "deploy_actor_no_value": 4282806,
+    "value_head_params": 193
+  },
+  "ppo_train": {
+    "iterations_done": 24,
+    "wall_s": 2569.1,
+    "best_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v23_ppo\\best_ppo.pt",
+    "best_score": 0.33325
+  },
+  "ladder_benchmark": [
+    {
+      "ckpt_label": "bc_best",
+      "bench_window_hours": 6,
+      "composite_score": 0.07625,
+      "eval": {
+        "games": 12,
+        "wins": 4,
+        "draws": 0,
+        "losses": 8,
+        "worker_errors": 0,
+        "win_rate": 0.3333,
+        "score_rate": 0.3333,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5141,
+        "max_orders_seen": 23,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4343,
+            "opp_losses": 4570,
+            "own_loss_share": 0.4873,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.38,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4261,
+            "opp_losses": 3808,
+            "own_loss_share": 0.5281,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.44,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3913,
+            "opp_losses": 4389,
+            "own_loss_share": 0.4713,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.4,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4230,
+            "opp_losses": 4167,
+            "own_loss_share": 0.5038,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.92,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3849,
+            "opp_losses": 4006,
+            "own_loss_share": 0.49,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.88,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4734,
+            "opp_losses": 4225,
+            "own_loss_share": 0.5284,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.61,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3328,
+            "opp_losses": 3123,
+            "own_loss_share": 0.5159,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.33,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3911,
+            "opp_losses": 3621,
+            "own_loss_share": 0.5193,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.33,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4487,
+            "opp_losses": 3623,
+            "own_loss_share": 0.5533,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.12,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4040,
+            "opp_losses": 3628,
+            "own_loss_share": 0.5269,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.6,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3876,
+            "opp_losses": 3888,
+            "own_loss_share": 0.4992,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.0,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3730,
+            "opp_losses": 3113,
+            "own_loss_share": 0.5451,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.47,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          }
+        ]
+      }
+    },
+    {
+      "ckpt_label": "ppo_iter12_best",
+      "bench_window_hours": 6,
+      "composite_score": 0.0743,
+      "eval": {
+        "games": 12,
+        "wins": 4,
+        "draws": 0,
+        "losses": 8,
+        "worker_errors": 0,
+        "win_rate": 0.3333,
+        "score_rate": 0.3333,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.518,
+        "max_orders_seen": 21,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4458,
+            "opp_losses": 3679,
+            "own_loss_share": 0.5479,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.97,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4235,
+            "opp_losses": 4147,
+            "own_loss_share": 0.5052,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 18.14,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3414,
+            "opp_losses": 2754,
+            "own_loss_share": 0.5535,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              6,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.38,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4387,
+            "opp_losses": 4681,
+            "own_loss_share": 0.4838,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 18.18,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4912,
+            "opp_losses": 4108,
+            "own_loss_share": 0.5446,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.31,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4733,
+            "opp_losses": 4836,
+            "own_loss_share": 0.4946,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.43,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 2837,
+            "opp_losses": 2659,
+            "own_loss_share": 0.5162,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.65,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4181,
+            "opp_losses": 4417,
+            "own_loss_share": 0.4863,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.9,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3898,
+            "opp_losses": 3199,
+            "own_loss_share": 0.5492,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 18.42,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3413,
+            "opp_losses": 3385,
+            "own_loss_share": 0.5021,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.82,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3308,
+            "opp_losses": 2627,
+            "own_loss_share": 0.5574,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.0,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3462,
+            "opp_losses": 3829,
+            "own_loss_share": 0.4748,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.21,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          }
+        ]
+      }
+    },
+    {
+      "ckpt_label": "ppo_iter20",
+      "bench_window_hours": 6,
+      "composite_score": 0.16605,
+      "eval": {
+        "games": 12,
+        "wins": 5,
+        "draws": 0,
+        "losses": 7,
+        "worker_errors": 0,
+        "win_rate": 0.4167,
+        "score_rate": 0.4167,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5013,
+        "max_orders_seen": 21,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4948,
+            "opp_losses": 4483,
+            "own_loss_share": 0.5247,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.26,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3404,
+            "opp_losses": 3575,
+            "own_loss_share": 0.4877,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.58,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4437,
+            "opp_losses": 4293,
+            "own_loss_share": 0.5082,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              5,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.88,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3868,
+            "opp_losses": 3849,
+            "own_loss_share": 0.5012,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.99,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4585,
+            "opp_losses": 4293,
+            "own_loss_share": 0.5164,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.53,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3138,
+            "opp_losses": 3759,
+            "own_loss_share": 0.455,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.79,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4564,
+            "opp_losses": 4340,
+            "own_loss_share": 0.5126,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.11,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3537,
+            "opp_losses": 3330,
+            "own_loss_share": 0.5151,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.57,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3646,
+            "opp_losses": 4009,
+            "own_loss_share": 0.4763,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.93,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3376,
+            "opp_losses": 3567,
+            "own_loss_share": 0.4862,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.96,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4492,
+            "opp_losses": 4721,
+            "own_loss_share": 0.4876,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.5,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3744,
+            "opp_losses": 3125,
+            "own_loss_share": 0.5451,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.94,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          }
+        ]
+      }
+    },
+    {
+      "ckpt_label": "ppo_iter24",
+      "bench_window_hours": 6,
+      "composite_score": 0.25365,
+      "eval": {
+        "games": 12,
+        "wins": 6,
+        "draws": 0,
+        "losses": 6,
+        "worker_errors": 0,
+        "win_rate": 0.5,
+        "score_rate": 0.5,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.4927,
+        "max_orders_seen": 20,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 6047,
+            "opp_losses": 5232,
+            "own_loss_share": 0.5361,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.03,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3423,
+            "opp_losses": 2955,
+            "own_loss_share": 0.5367,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.4,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4233,
+            "opp_losses": 4574,
+            "own_loss_share": 0.4806,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              5,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.04,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3965,
+            "opp_losses": 3756,
+            "own_loss_share": 0.5135,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.61,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 5385,
+            "opp_losses": 5134,
+            "own_loss_share": 0.5119,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.86,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3475,
+            "opp_losses": 4221,
+            "own_loss_share": 0.4515,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.71,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3610,
+            "opp_losses": 4067,
+            "own_loss_share": 0.4702,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.28,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3721,
+            "opp_losses": 3266,
+            "own_loss_share": 0.5326,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.49,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4315,
+            "opp_losses": 5507,
+            "own_loss_share": 0.4393,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.62,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3318,
+            "opp_losses": 4211,
+            "own_loss_share": 0.4407,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              6,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.56,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3624,
+            "opp_losses": 3729,
+            "own_loss_share": 0.4929,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.78,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3063,
+            "opp_losses": 2991,
+            "own_loss_share": 0.5059,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.43,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          }
+        ]
+      }
+    },
+    {
+      "ckpt_label": "prev_ppo_iter04",
+      "bench_window_hours": 6,
+      "composite_score": 0.16555,
+      "eval": {
+        "games": 12,
+        "wins": 5,
+        "draws": 0,
+        "losses": 7,
+        "worker_errors": 0,
+        "win_rate": 0.4167,
+        "score_rate": 0.4167,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5023,
+        "max_orders_seen": 22,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4166,
+            "opp_losses": 4543,
+            "own_loss_share": 0.4784,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.89,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 5296,
+            "opp_losses": 5106,
+            "own_loss_share": 0.5091,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.51,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4045,
+            "opp_losses": 4812,
+            "own_loss_share": 0.4567,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.69,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4711,
+            "opp_losses": 4423,
+            "own_loss_share": 0.5158,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.62,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4284,
+            "opp_losses": 4505,
+            "own_loss_share": 0.4874,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.6,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3959,
+            "opp_losses": 4073,
+            "own_loss_share": 0.4929,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 18.62,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3984,
+            "opp_losses": 4075,
+            "own_loss_share": 0.4944,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.07,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4305,
+            "opp_losses": 4166,
+            "own_loss_share": 0.5082,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.92,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3892,
+            "opp_losses": 3887,
+            "own_loss_share": 0.5003,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.1,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3691,
+            "opp_losses": 3137,
+            "own_loss_share": 0.5406,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.24,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3645,
+            "opp_losses": 3529,
+            "own_loss_share": 0.5081,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.68,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4131,
+            "opp_losses": 3581,
+            "own_loss_share": 0.5357,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 18.25,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          }
+        ]
+      }
+    },
+    {
+      "ckpt_label": "prev_ppo_iter16",
+      "bench_window_hours": 6,
+      "composite_score": -0.10035,
+      "eval": {
+        "games": 12,
+        "wins": 2,
+        "draws": 0,
+        "losses": 10,
+        "worker_errors": 0,
+        "win_rate": 0.1667,
+        "score_rate": 0.1667,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5341,
+        "max_orders_seen": 23,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4229,
+            "opp_losses": 2972,
+            "own_loss_share": 0.5873,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.64,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3676,
+            "opp_losses": 3090,
+            "own_loss_share": 0.5433,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.15,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4647,
+            "opp_losses": 3863,
+            "own_loss_share": 0.5461,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.96,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3793,
+            "opp_losses": 4178,
+            "own_loss_share": 0.4758,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.46,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4412,
+            "opp_losses": 3489,
+            "own_loss_share": 0.5584,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.86,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4761,
+            "opp_losses": 4255,
+            "own_loss_share": 0.5281,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.35,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 2732,
+            "opp_losses": 2386,
+            "own_loss_share": 0.5338,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.76,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3640,
+            "opp_losses": 3522,
+            "own_loss_share": 0.5082,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.42,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3542,
+            "opp_losses": 3427,
+            "own_loss_share": 0.5083,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.26,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3321,
+            "opp_losses": 3466,
+            "own_loss_share": 0.4893,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.12,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4240,
+            "opp_losses": 3087,
+            "own_loss_share": 0.5787,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.93,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4115,
+            "opp_losses": 3347,
+            "own_loss_share": 0.5515,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.22,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          }
+        ]
+      }
+    }
+  ],
+  "tiers": {
+    "easy": {
+      "bench_6h_score": -0.10035,
+      "bench_6h_eval": {
+        "games": 12,
+        "wins": 2,
+        "draws": 0,
+        "losses": 10,
+        "worker_errors": 0,
+        "win_rate": 0.1667,
+        "score_rate": 0.1667,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5341,
+        "max_orders_seen": 23,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4229,
+            "opp_losses": 2972,
+            "own_loss_share": 0.5873,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.64,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3676,
+            "opp_losses": 3090,
+            "own_loss_share": 0.5433,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.15,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4647,
+            "opp_losses": 3863,
+            "own_loss_share": 0.5461,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.96,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3793,
+            "opp_losses": 4178,
+            "own_loss_share": 0.4758,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.46,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4412,
+            "opp_losses": 3489,
+            "own_loss_share": 0.5584,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.86,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4761,
+            "opp_losses": 4255,
+            "own_loss_share": 0.5281,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.35,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 2732,
+            "opp_losses": 2386,
+            "own_loss_share": 0.5338,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.76,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3640,
+            "opp_losses": 3522,
+            "own_loss_share": 0.5082,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.42,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3542,
+            "opp_losses": 3427,
+            "own_loss_share": 0.5083,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.26,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3321,
+            "opp_losses": 3466,
+            "own_loss_share": 0.4893,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.12,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4240,
+            "opp_losses": 3087,
+            "own_loss_share": 0.5787,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.93,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4115,
+            "opp_losses": 3347,
+            "own_loss_share": 0.5515,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.22,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          }
+        ]
+      },
+      "export": {
+        "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_easy.onnx",
+        "int8": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_easy.int8.onnx",
+        "ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v23_ppo_preserve\\ckpt_iter_016.pt",
+        "max_abs_err": 0.00042724609375,
+        "int8_size_mb": 4.887
+      }
+    },
+    "medium": {
+      "bench_6h_score": 0.07625,
+      "bench_6h_eval": {
+        "games": 12,
+        "wins": 4,
+        "draws": 0,
+        "losses": 8,
+        "worker_errors": 0,
+        "win_rate": 0.3333,
+        "score_rate": 0.3333,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.5141,
+        "max_orders_seen": 23,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4343,
+            "opp_losses": 4570,
+            "own_loss_share": 0.4873,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.38,
+            "max_orders_in_one_moment": 23,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4261,
+            "opp_losses": 3808,
+            "own_loss_share": 0.5281,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.44,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3913,
+            "opp_losses": 4389,
+            "own_loss_share": 0.4713,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.4,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4230,
+            "opp_losses": 4167,
+            "own_loss_share": 0.5038,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.92,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3849,
+            "opp_losses": 4006,
+            "own_loss_share": 0.49,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.88,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4734,
+            "opp_losses": 4225,
+            "own_loss_share": 0.5284,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 19.61,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3328,
+            "opp_losses": 3123,
+            "own_loss_share": 0.5159,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.33,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3911,
+            "opp_losses": 3621,
+            "own_loss_share": 0.5193,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.33,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4487,
+            "opp_losses": 3623,
+            "own_loss_share": 0.5533,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              10,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.12,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4040,
+            "opp_losses": 3628,
+            "own_loss_share": 0.5269,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.6,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3876,
+            "opp_losses": 3888,
+            "own_loss_share": 0.4992,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              11,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.0,
+            "max_orders_in_one_moment": 22,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3730,
+            "opp_losses": 3113,
+            "own_loss_share": 0.5451,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 20.47,
+            "max_orders_in_one_moment": 21,
+            "budget_K": 24
+          }
+        ]
+      },
+      "export": {
+        "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_medium.onnx",
+        "int8": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_medium.int8.onnx",
+        "ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v22_final\\bc\\best.pt",
+        "max_abs_err": 0.00054931640625,
+        "int8_size_mb": 4.887
+      }
+    },
+    "hard": {
+      "bench_6h_score": 0.25365,
+      "bench_6h_eval": {
+        "games": 12,
+        "wins": 6,
+        "draws": 0,
+        "losses": 6,
+        "worker_errors": 0,
+        "win_rate": 0.5,
+        "score_rate": 0.5,
+        "mean_game_hours": 6.0,
+        "mean_own_loss_share": 0.4927,
+        "max_orders_seen": 20,
+        "budget_K": 24,
+        "finish_reasons": {
+          "time_cap_exchange_ratio": 12
+        },
+        "game_details": [
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 6047,
+            "opp_losses": 5232,
+            "own_loss_share": 0.5361,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.03,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3423,
+            "opp_losses": 2955,
+            "own_loss_share": 0.5367,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              7,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.4,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4233,
+            "opp_losses": 4574,
+            "own_loss_share": 0.4806,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              5,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.04,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3965,
+            "opp_losses": 3756,
+            "own_loss_share": 0.5135,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.61,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "loss",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 5385,
+            "opp_losses": 5134,
+            "own_loss_share": 0.5119,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.86,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3475,
+            "opp_losses": 4221,
+            "own_loss_share": 0.4515,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.71,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3610,
+            "opp_losses": 4067,
+            "own_loss_share": 0.4702,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 17.28,
+            "max_orders_in_one_moment": 19,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3721,
+            "opp_losses": 3266,
+            "own_loss_share": 0.5326,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.49,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 4315,
+            "opp_losses": 5507,
+            "own_loss_share": 0.4393,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              8,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.62,
+            "max_orders_in_one_moment": 18,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "win",
+            "winner": 1,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3318,
+            "opp_losses": 4211,
+            "own_loss_share": 0.4407,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              6,
+              7
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.56,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 0,
+            "result": "win",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3624,
+            "opp_losses": 3729,
+            "own_loss_share": 0.4929,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              5
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 16.78,
+            "max_orders_in_one_moment": 20,
+            "budget_K": 24
+          },
+          {
+            "opp": "script:0",
+            "model_side": 1,
+            "result": "loss",
+            "winner": 0,
+            "ticks": 21600,
+            "game_hours": 6.0,
+            "own_losses": 3063,
+            "opp_losses": 2991,
+            "own_loss_share": 0.5059,
+            "favHoldHours": [
+              0,
+              0
+            ],
+            "favCtrl": [
+              9,
+              6
+            ],
+            "finish_reason": "time_cap_exchange_ratio",
+            "mean_orders_per_decision": 15.43,
+            "max_orders_in_one_moment": 17,
+            "budget_K": 24
+          }
+        ]
+      },
+      "export": {
+        "onnx": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_hard.onnx",
+        "int8": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_hard.int8.onnx",
+        "ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v23_ppo\\ckpt_iter_024.pt",
+        "max_abs_err": 0.00042724609375,
+        "int8_size_mb": 4.887
+      }
+    }
+  },
+  "csharp_onnx_verify": {
+    "easy": {
+      "fp32": {
+        "load_ok": true,
+        "max_orders_seen": 22,
+        "budget_respected": true
+      },
+      "int8": {
+        "load_ok": true,
+        "max_orders_seen": 23,
+        "budget_respected": true
+      }
+    },
+    "medium": {
+      "fp32": {
+        "load_ok": true,
+        "max_orders_seen": 21,
+        "budget_respected": true
+      },
+      "int8": {
+        "load_ok": true,
+        "max_orders_seen": 21,
+        "budget_respected": true
+      }
+    },
+    "hard": {
+      "fp32": {
+        "load_ok": true,
+        "max_orders_seen": 19,
+        "budget_respected": true
+      },
+      "int8": {
+        "load_ok": true,
+        "max_orders_seen": 18,
+        "budget_respected": true
+      }
+    }
+  },
+  "confirm_12h_fresh_seeds": {
+    "easy": {
+      "games": 12,
+      "wins": 1,
+      "draws": 0,
+      "losses": 11,
+      "worker_errors": 0,
+      "win_rate": 0.0833,
+      "score_rate": 0.0833,
+      "mean_game_hours": 12.0,
+      "mean_own_loss_share": 0.5477,
+      "max_orders_seen": 23,
+      "budget_K": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      },
+      "game_details": [
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 9908,
+          "opp_losses": 8892,
+          "own_loss_share": 0.527,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.26,
+          "max_orders_in_one_moment": 23,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "win",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 7263,
+          "opp_losses": 7484,
+          "own_loss_share": 0.4925,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            8
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.45,
+          "max_orders_in_one_moment": 20,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10173,
+          "opp_losses": 7805,
+          "own_loss_share": 0.5659,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            5
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.57,
+          "max_orders_in_one_moment": 23,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 6589,
+          "opp_losses": 6011,
+          "own_loss_share": 0.5229,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            7
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 18.34,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8917,
+          "opp_losses": 8807,
+          "own_loss_share": 0.5031,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.71,
+          "max_orders_in_one_moment": 23,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 9044,
+          "opp_losses": 6780,
+          "own_loss_share": 0.5715,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            12,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 16.81,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8647,
+          "opp_losses": 6314,
+          "own_loss_share": 0.578,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            12,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.16,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8492,
+          "opp_losses": 6940,
+          "own_loss_share": 0.5503,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.99,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8909,
+          "opp_losses": 7517,
+          "own_loss_share": 0.5424,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.43,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 4813,
+          "opp_losses": 4117,
+          "own_loss_share": 0.539,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            9,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 19.45,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 11436,
+          "opp_losses": 7760,
+          "own_loss_share": 0.5957,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 16.82,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 7271,
+          "opp_losses": 5168,
+          "own_loss_share": 0.5845,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 18.97,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        }
+      ]
+    },
+    "medium": {
+      "games": 12,
+      "wins": 3,
+      "draws": 0,
+      "losses": 9,
+      "worker_errors": 0,
+      "win_rate": 0.25,
+      "score_rate": 0.25,
+      "mean_game_hours": 12.0,
+      "mean_own_loss_share": 0.5087,
+      "max_orders_seen": 22,
+      "budget_K": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      },
+      "game_details": [
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 9858,
+          "opp_losses": 9724,
+          "own_loss_share": 0.5034,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 15.92,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 5650,
+          "opp_losses": 5417,
+          "own_loss_share": 0.5105,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.83,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "win",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8414,
+          "opp_losses": 8939,
+          "own_loss_share": 0.4849,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 16.55,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 5583,
+          "opp_losses": 5580,
+          "own_loss_share": 0.5001,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.77,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 7863,
+          "opp_losses": 6905,
+          "own_loss_share": 0.5324,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.31,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 6732,
+          "opp_losses": 6586,
+          "own_loss_share": 0.5055,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            12,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.82,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "win",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8093,
+          "opp_losses": 8559,
+          "own_loss_share": 0.486,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            12,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 16.59,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 7166,
+          "opp_losses": 6925,
+          "own_loss_share": 0.5086,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.77,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10830,
+          "opp_losses": 9694,
+          "own_loss_share": 0.5277,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 16.6,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 5061,
+          "opp_losses": 4575,
+          "own_loss_share": 0.5252,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 18.38,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "win",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 6512,
+          "opp_losses": 7506,
+          "own_loss_share": 0.4645,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.06,
+          "max_orders_in_one_moment": 22,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 6503,
+          "opp_losses": 5199,
+          "own_loss_share": 0.5557,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 17.81,
+          "max_orders_in_one_moment": 21,
+          "budget_K": 24
+        }
+      ]
+    },
+    "hard": {
+      "games": 12,
+      "wins": 2,
+      "draws": 0,
+      "losses": 10,
+      "worker_errors": 0,
+      "win_rate": 0.1667,
+      "score_rate": 0.1667,
+      "mean_game_hours": 12.0,
+      "mean_own_loss_share": 0.5183,
+      "max_orders_seen": 20,
+      "budget_K": 24,
+      "finish_reasons": {
+        "time_cap_exchange_ratio": 12
+      },
+      "game_details": [
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 11528,
+          "opp_losses": 8771,
+          "own_loss_share": 0.5679,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            8,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 13.6,
+          "max_orders_in_one_moment": 19,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 11050,
+          "opp_losses": 10694,
+          "own_loss_share": 0.5082,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            7
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 13.93,
+          "max_orders_in_one_moment": 19,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10719,
+          "opp_losses": 9782,
+          "own_loss_share": 0.5229,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            7,
+            5
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 13.77,
+          "max_orders_in_one_moment": 19,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 12214,
+          "opp_losses": 10647,
+          "own_loss_share": 0.5343,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            7
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 15.03,
+          "max_orders_in_one_moment": 18,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10904,
+          "opp_losses": 10033,
+          "own_loss_share": 0.5208,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            7,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 14.14,
+          "max_orders_in_one_moment": 20,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 9992,
+          "opp_losses": 9836,
+          "own_loss_share": 0.5039,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            12,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 13.82,
+          "max_orders_in_one_moment": 16,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 9488,
+          "opp_losses": 8621,
+          "own_loss_share": 0.5239,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            8,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 14.08,
+          "max_orders_in_one_moment": 20,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "win",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 11076,
+          "opp_losses": 11778,
+          "own_loss_share": 0.4846,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            11,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 15.48,
+          "max_orders_in_one_moment": 17,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10630,
+          "opp_losses": 9691,
+          "own_loss_share": 0.5231,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            7,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 14.75,
+          "max_orders_in_one_moment": 20,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "loss",
+          "winner": 0,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 10357,
+          "opp_losses": 9967,
+          "own_loss_share": 0.5096,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            9,
+            5
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 14.24,
+          "max_orders_in_one_moment": 17,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 0,
+          "result": "loss",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 12570,
+          "opp_losses": 10419,
+          "own_loss_share": 0.5468,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            6,
+            6
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 13.84,
+          "max_orders_in_one_moment": 20,
+          "budget_K": 24
+        },
+        {
+          "opp": "script:0",
+          "model_side": 1,
+          "result": "win",
+          "winner": 1,
+          "ticks": 43200,
+          "game_hours": 12.0,
+          "own_losses": 8924,
+          "opp_losses": 9936,
+          "own_loss_share": 0.4732,
+          "favHoldHours": [
+            0,
+            0
+          ],
+          "favCtrl": [
+            10,
+            7
+          ],
+          "finish_reason": "time_cap_exchange_ratio",
+          "mean_orders_per_decision": 14.59,
+          "max_orders_in_one_moment": 17,
+          "budget_K": 24
+        }
+      ]
+    }
+  },
+  "bc_baseline_12h_ref": {
+    "wins": 2,
+    "losses": 6,
+    "win_rate": 0.25,
+    "mean_game_hours": 12.0,
+    "mean_own_loss_share": 0.5067,
+    "note": "BC run used minTotalLossForRatio=20000 and old hotspot rule; all v2.1 PPO tiers here evaluated with minTotalLossForRatio=12000 and unit-based 64-cell favorable control."
+  },
+  "hard_full_48h_eval": {
+    "games": 12,
+    "wins": 2,
+    "draws": 0,
+    "losses": 10,
+    "worker_errors": 0,
+    "win_rate": 0.1667,
+    "score_rate": 0.1667,
+    "mean_game_hours": 48.0,
+    "mean_own_loss_share": 0.5376,
+    "max_orders_seen": 21,
+    "budget_K": 24,
+    "finish_reasons": {
+      "time_cap_exchange_ratio": 12
+    },
+    "game_details": [
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 32885,
+        "opp_losses": 25579,
+        "own_loss_share": 0.5625,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          8,
+          9
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.43,
+        "max_orders_in_one_moment": 20,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "win",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 16561,
+        "opp_losses": 16870,
+        "own_loss_share": 0.4954,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          8,
+          8
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 7.53,
+        "max_orders_in_one_moment": 18,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 22626,
+        "opp_losses": 15782,
+        "own_loss_share": 0.5891,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          6,
+          8
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 7.15,
+        "max_orders_in_one_moment": 20,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "loss",
+        "winner": 0,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 21886,
+        "opp_losses": 18107,
+        "own_loss_share": 0.5472,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          9,
+          7
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.95,
+        "max_orders_in_one_moment": 17,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 25469,
+        "opp_losses": 24524,
+        "own_loss_share": 0.5095,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          8,
+          8
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.81,
+        "max_orders_in_one_moment": 21,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "win",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 18786,
+        "opp_losses": 18872,
+        "own_loss_share": 0.4989,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          10,
+          5
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 7.44,
+        "max_orders_in_one_moment": 18,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 25938,
+        "opp_losses": 18998,
+        "own_loss_share": 0.5772,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          7,
+          8
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.95,
+        "max_orders_in_one_moment": 20,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "loss",
+        "winner": 0,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 18549,
+        "opp_losses": 17672,
+        "own_loss_share": 0.5121,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          11,
+          6
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.57,
+        "max_orders_in_one_moment": 18,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 21840,
+        "opp_losses": 16135,
+        "own_loss_share": 0.5751,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          9,
+          8
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.61,
+        "max_orders_in_one_moment": 19,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "loss",
+        "winner": 0,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 25103,
+        "opp_losses": 24960,
+        "own_loss_share": 0.5014,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          10,
+          7
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 7.65,
+        "max_orders_in_one_moment": 17,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 0,
+        "result": "loss",
+        "winner": 1,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 26417,
+        "opp_losses": 19382,
+        "own_loss_share": 0.5768,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          7,
+          10
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 7.97,
+        "max_orders_in_one_moment": 20,
+        "budget_K": 24
+      },
+      {
+        "opp": "script:0",
+        "model_side": 1,
+        "result": "loss",
+        "winner": 0,
+        "ticks": 172800,
+        "game_hours": 48.0,
+        "own_losses": 21884,
+        "opp_losses": 21327,
+        "own_loss_share": 0.5064,
+        "favHoldHours": [
+          0,
+          0
+        ],
+        "favCtrl": [
+          9,
+          7
+        ],
+        "finish_reason": "time_cap_exchange_ratio",
+        "mean_orders_per_decision": 6.79,
+        "max_orders_in_one_moment": 19,
+        "budget_K": 24
+      }
+    ]
+  },
+  "replay": {
+    "chosen": {
+      "model_side": 1,
+      "result": "win",
+      "game_hours": 48.0,
+      "losses": [
+        26289,
+        25243
+      ],
+      "own_loss_share": 0.4899
+    },
+    "all_4": [
+      {
+        "match_idx": 0,
+        "model_side": 0,
+        "result": "loss",
+        "game_hours": 48.0,
+        "losses": [
+          22556,
+          15628
+        ],
+        "own_loss_share": 0.5907
+      },
+      {
+        "match_idx": 1,
+        "model_side": 1,
+        "result": "win",
+        "game_hours": 48.0,
+        "losses": [
+          26289,
+          25243
+        ],
+        "own_loss_share": 0.4899
+      },
+      {
+        "match_idx": 2,
+        "model_side": 0,
+        "result": "loss",
+        "game_hours": 48.0,
+        "losses": [
+          24354,
+          19879
+        ],
+        "own_loss_share": 0.5506
+      },
+      {
+        "match_idx": 3,
+        "model_side": 1,
+        "result": "loss",
+        "game_hours": 48.0,
+        "losses": [
+          20679,
+          28348
+        ],
+        "own_loss_share": 0.5782
+      }
+    ],
+    "video": {
+      "mp4": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\promo\\replay_v2.mp4",
+      "frames": 721,
+      "duration_s": 36.0
+    }
+  },
+  "post_ppo_wall_s": 4673.0
+}

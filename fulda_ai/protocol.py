@@ -81,6 +81,9 @@ class ObsBatch:
         return self.slot_feat[side * m : (side + 1) * m]
 
     def teacher_for_side(self, side: int) -> np.ndarray:
+        if "cmdBudget" in self.meta and self.teacher.shape[0] == 2 * int(self.meta["cmdBudget"]):
+            k = int(self.meta["cmdBudget"])
+            return self.teacher[side * k : (side + 1) * k]
         m = self.m_per_side
         return self.teacher[side * m : (side + 1) * m]
 
@@ -102,7 +105,8 @@ def parse_obs(header: dict[str, Any], binary: bytes) -> ObsBatch:
     unit = np.frombuffer(binary, dtype=f32, count=n * fu, offset=int(header["unitOffset"]) * 4).reshape(n, fu)
     slots = np.frombuffer(binary, dtype=f32, count=2 * m * fs, offset=int(header["slotOffset"]) * 4).reshape(2 * m, fs)
     objs = np.frombuffer(binary, dtype=f32, count=o * fo, offset=int(header["objOffset"]) * 4).reshape(o, fo)
-    teacher = np.frombuffer(binary, dtype=f32, count=2 * m * ft, offset=int(header["teacherOffset"]) * 4).reshape(2 * m, ft)
+    tr = int(header.get("teacherRows", 2 * m))
+    teacher = np.frombuffer(binary, dtype=f32, count=tr * ft, offset=int(header["teacherOffset"]) * 4).reshape(tr, ft)
     return ObsBatch(header, unit, slots, objs, teacher)
 
 

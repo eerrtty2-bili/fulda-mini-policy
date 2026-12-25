@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.1.0",
+  "source_ckpt": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\runs\\v22_final\\bc\\best.pt",
+  "model_config": {
+    "unit_feat_dim": 40,
+    "slot_feat_dim": 36,
+    "obj_feat_dim": 16,
+    "cand_count": 256,
+    "command_budget": 24,
+    "hidden_size": 192,
+    "unit_dim": 64,
+    "num_summary_tokens": 16,
+    "routed_k": 512,
+    "num_layers": 3,
+    "num_heads": 6,
+    "num_kv_heads": 2,
+    "recurrent_type": "delta",
+    "recurrent_heads": 2,
+    "delta_key_dim": 32,
+    "delta_value_dim": 32
+  },
+  "command_budget": 24,
+  "state_dim": 2048,
+  "parameter_report": {
+    "total_with_value": 4282999,
+    "deploy_actor_no_value": 4282806,
+    "value_head_params": 193
+  },
+  "cand_half_norm": [
+    0.02,
+    0.025
+  ],
+  "scope_radii_km": [
+    0.0,
+    0.4,
+    1.5,
+    4.0
+  ],
+  "export_report": {
+    "onnx_size_mb": 16.731,
+    "max_abs_err": 0.00054931640625,
+    "onnx_cpu_full_200k_latency_s": 0.0284,
+    "int8_size_mb": 4.887,
+    "int8_path": "J:\\Claude Code\\冲击富尔达\\对抗训练模型\\models_v2\\fulda_policy_v2_medium.int8.onnx"
+  }
+}

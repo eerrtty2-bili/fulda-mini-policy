@@ -16,19 +16,22 @@ import numpy as np
 
 @dataclass
 class EnvStepCmd:
-    external: dict[int, np.ndarray] = field(default_factory=dict)  # side -> [M, 4] float32
+    external: dict[int, np.ndarray] = field(default_factory=dict)  # side -> [K, 8] budget records
     teacher: tuple[int, ...] = ()
     onnx: tuple[int, ...] = ()
     steps: int | None = None
+    threshold: float = 0.5
 
 
 class HeadlessProcess:
     """Single headless C# simulation subprocess over binary stdio framing."""
 
-    def __init__(self, exe_path: str | Path = DEFAULT_EXE, stderr_log: str | Path | None = None):
+    def __init__(self, exe_path: str | Path = DEFAULT_EXE, stderr_log: str | Path | None = None,
+                 call_timeout: float = 120.0):
         self.exe_path = Path(exe_path)
         if not self.exe_path.exists():
             raise FileNotFoundError(f"找不到无头程序 {self.exe_path}，请先运行 scripts/build_headless.ps1")
+        self.call_timeout = float(call_timeout)
         self._stderr_file = open(stderr_log, "wb") if stderr_log else None
         self.proc = subprocess.Popen(
             [str(self.exe_path)],
@@ -41,12 +44,26 @@ class HeadlessProcess:
         self._lock = threading.Lock()
         self.hello_info: dict[str, Any] = {}
         self.static_meta: np.ndarray | None = None
+        self.cmd_budget = 24
         self.hello()
 
+    def _kill_proc_safe(self) -> None:
+        try:
+            if self.proc.poll() is None:
+                self.proc.kill()
+        except Exception:
+            pass
+
     def _call(self, payload: dict[str, Any], binary: bytes = b"") -> tuple[dict[str, Any], bytes]:
-        with self._lock:
-            send_frame(self.proc.stdin, payload, binary)
-            h, b = recv_frame(self.proc.stdout)
+        timer = threading.Timer(self.call_timeout, self._kill_proc_safe)
+        timer.daemon = True
+        try:
+            timer.start()
+            with self._lock:
+                send_frame(self.proc.stdin, payload, binary)
+                h, b = recv_frame(self.proc.stdout)
+        finally:
+            timer.cancel()
         if not h.get("ok", True):
             raise RuntimeError(f"无头端命令 {payload.get('cmd')} 失败: {h.get('error')}\n{h.get('stack', '')[:400]}")
         return h, b
@@ -54,6 +71,7 @@ class HeadlessProcess:
     def hello(self) -> dict[str, Any]:
         h, b = self._call({"cmd": "hello"})
         self.hello_info = h
+        self.cmd_budget = int(h.get("cmdBudget", 24))
         self.static_meta = np.frombuffer(b, dtype="<i4").reshape(h["nEntities"], 3).copy()
         return h
 
@@ -61,6 +79,7 @@ class HeadlessProcess:
         h, b = self._call({"cmd": "reset", "config": config or {}}, b"")
         meta = np.frombuffer(b, dtype="<i4").reshape(h["nEntities"], 3).copy()
         self.static_meta = meta
+        self.cmd_budget = int(h.get("cmdBudget", self.cmd_budget))
         return h, meta
 
     def observe(self) -> ObsBatch:
@@ -71,16 +90,18 @@ class HeadlessProcess:
         sides = sorted(cmd.external.keys())
         blob = bytearray()
         for s in sides:
-            arr = np.ascontiguousarray(cmd.external[s], dtype="<f4")
-            expected = self.hello_info["slotsPerSide"] * 4
+            arr = np.ascontiguousarray(cmd.external[s], dtype="<f4").reshape(-1)
+            rw = int(self.hello_info.get("teacherFeatDim", 8))
+            expected = self.cmd_budget * rw
             if arr.size != expected:
-                raise ValueError(f"side {s} 动作尺寸 {arr.shape} 应为 ({self.hello_info['slotsPerSide']}, 4)")
+                raise ValueError(f"side {s} 预算指令尺寸 {arr.shape} 应为元素数 {expected} (K={self.cmd_budget}, 宽={rw})")
             blob.extend(arr.tobytes())
         payload: dict[str, Any] = {
             "cmd": "step",
             "externalSides": sides,
             "teacherSides": list(cmd.teacher),
             "onnxSides": list(cmd.onnx),
+            "threshold": float(cmd.threshold),
         }
         if cmd.steps is not None:
             payload["steps"] = int(cmd.steps)
@@ -97,6 +118,9 @@ class HeadlessProcess:
                 "objectiveScore": h.get("objectiveScore"),
                 "alivePersonnel": h.get("alivePersonnel"),
                 "cumLosses": h.get("cumLosses"),
+                "favHoldHours": h.get("favHoldHours"),
+                "favCtrl": h.get("favCtrl"),
+                "ordersExecuted": h.get("ordersExecuted"),
             },
         )
 
@@ -109,23 +133,18 @@ class HeadlessProcess:
         return h
 
     def close(self) -> None:
-        if self.proc.poll() is None:
-            try:
-                self._call({"cmd": "close"})
-            except Exception:
-                pass
-            try:
-                self.proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(timeout=5)
+        self._kill_proc_safe()
+        try:
+            self.proc.wait(timeout=5)
+        except Exception:
+            pass
         for stream in (self.proc.stdin, self.proc.stdout):
             if stream is not None:
                 try:
                     stream.close()
                 except Exception:
                     pass
-        if self._stderr_file is not None:
+        if self._stderr_file is not None and not self._stderr_file.closed:
             self._stderr_file.close()
 
     def __enter__(self):
@@ -141,6 +160,8 @@ class VecHeadlessEnv:
     def __init__(self, num_envs: int, exe_path: str | Path = DEFAULT_EXE, log_dir: str | Path | None = None,
                  max_workers: int | None = None):
         self.num_envs = int(num_envs)
+        self.exe_path = exe_path
+        self.log_dir = Path(log_dir) if log_dir is not None else None
         self.envs: list[HeadlessProcess] = []
         if log_dir is not None:
             Path(log_dir).mkdir(parents=True, exist_ok=True)
@@ -175,6 +196,30 @@ class VecHeadlessEnv:
         pairs_out = list(self.pool.map(lambda kv: (kv[0], self.envs[kv[0]].step(kv[1])), pairs))
         return dict(pairs_out)
 
+    def _restart_lane(self, i: int) -> None:
+        try:
+            self.envs[i].close()
+        except Exception:
+            pass
+        log_file = (self.log_dir / f"headless_{i}.log") if self.log_dir is not None else None
+        self.envs[i] = HeadlessProcess(self.exe_path, stderr_log=log_file)
+
+    def step_subset_safe(self, cmds_by_env: dict[int, EnvStepCmd]) -> tuple[dict[int, StepResult], dict[int, str]]:
+        """Step each lane independently via futures; restart failed lanes and return their errors separately.
+
+        No single hung/crashed worker can block the pool beyond that process's call_timeout watchdog.
+        """
+        futs = {i: self.pool.submit(self.envs[i].step, cmd) for i, cmd in cmds_by_env.items()}
+        res_map: dict[int, StepResult] = {}
+        errs: dict[int, str] = {}
+        for i, fut in futs.items():
+            try:
+                res_map[i] = fut.result()
+            except Exception as e:
+                errs[i] = repr(e)
+                self._restart_lane(i)
+        return res_map, errs
+
     def load_onnx_all(self, path: str | Path, side: int) -> None:
         list(self.pool.map(lambda e: e.load_onnx(path, side), self.envs))
 
@@ -197,12 +242,16 @@ def default_env_config(**overrides) -> dict[str, Any]:
         "mode": "scenario",
         "scenarioId": "mass-corridor",
         "seed": 0,
-        "decisionSeconds": 60,
-        "maxSeconds": 3600,
-        "winHoldSeconds": 90,
-        "teacherStyles": [0, 1],
+        "cmdBudget": 24,
+        "decisionSeconds": 120,
+        "maxSeconds": 172800,      # 48h game time
+        "winHoldSeconds": 21600,   # 6h favorable terrain control
+        "lossShareWin": 0.30,      # 7:3 loss-share suppression (0.20 = 8:2)
+        "annihilationFrac": 0.20,
+        "minTotalLossForRatio": 12000,
+        "teacherStyles": [0, 0],
         "builtinSides": [False, False],
-        "reward": {"objective": 1.0, "casualty": 0.2, "terminal": 10.0},
+        "reward": {"casualty": 1.0, "terrain": 0.2, "hold": 0.1, "terminal": 10.0},
         "grid": dict(DEFAULT_GRID),
     }
     cfg.update(overrides)

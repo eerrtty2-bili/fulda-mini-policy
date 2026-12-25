@@ -1,0 +1,58 @@
+[
+  {
+    "a_label": "ppo_iter24",
+    "b_label": "bc_best",
+    "games": 24,
+    "a_wins": 15,
+    "b_wins": 9,
+    "draws": 0,
+    "a_score_rate": 0.625,
+    "a_win_rate": 0.625,
+    "a_mean_loss_share": 0.479,
+    "mean_game_hours": 6.0,
+    "max_seconds": 21600,
+    "wall_s": 380.8
+  },
+  {
+    "a_label": "ppo_iter20",
+    "b_label": "bc_best",
+    "games": 24,
+    "a_wins": 15,
+    "b_wins": 9,
+    "draws": 0,
+    "a_score_rate": 0.625,
+    "a_win_rate": 0.625,
+    "a_mean_loss_share": 0.4995,
+    "mean_game_hours": 6.0,
+    "max_seconds": 21600,
+    "wall_s": 382.3
+  },
+  {
+    "a_label": "ppo_iter12",
+    "b_label": "bc_best",
+    "games": 24,
+    "a_wins": 12,
+    "b_wins": 12,
+    "draws": 0,
+    "a_score_rate": 0.5,
+    "a_win_rate": 0.5,
+    "a_mean_loss_share": 0.4924,
+    "mean_game_hours": 6.0,
+    "max_seconds": 21600,
+    "wall_s": 378.1
+  },
+  {
+    "a_label": "easy_cur",
+    "b_label": "medium_bc",
+    "games": 24,
+    "a_wins": 7,
+    "b_wins": 17,
+    "draws": 0,
+    "a_score_rate": 0.2917,
+    "a_win_rate": 0.2917,
+    "a_mean_loss_share": 0.5195,
+    "mean_game_hours": 6.0,
+    "max_seconds": 21600,
+    "wall_s": 384.1
+  }
+]

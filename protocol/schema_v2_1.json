@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.1.0",
+  "description": "Budgeted multi-slot commander protocol for SilentCorridor / Fulda headless environment (non-LLM).",
+  "environment": {
+    "default_mode": "scenario",
+    "scenarioId": "mass-corridor",
+    "mode_note": "Scenario mode provides real personnel duties (Infantry/Armor/Recon/Command/Support) and CampaignTerrain speed rates. Game built-in objectives, auto-command and built-in winner are ignored for external command sides.",
+    "n_entities": 200000,
+    "per_side": 100000,
+    "initial_personnel_per_side_approx": 100000,
+    "cmdBudget_default": 24,
+    "cmdBudget_range": [4, 64],
+    "rules": {
+      "maxSeconds_default": 172800,
+      "winHoldSeconds_default": 21600,
+      "lossShareWin_default": 0.30,
+      "lossShareWin_note": "Own cumulative loss share <= 0.30 (7:3 loss ratio); set 0.20 for 8:2. Configurable at Reset.",
+      "annihilationFrac": 0.20,
+      "minTotalLossForRatio_default": 12000,
+      "favorable_hold_rule": "64 highest static terrain-favorability neutral grid cells (never sent to model as objectives). A cell is controlled by side s when side s has >=80 alive personnel within 8 km and >1.2x opponent personnel there. Side s must hold >=33 of 64 cells continuously for winHoldSeconds (6h) to win early.",
+      "suppression_rule": "own loss share <= lossShareWin AND total cumulative losses >= minTotalLossForRatio (and own losses < opponent losses).",
+      "timeout_rule": "At maxSeconds, side with lower cumulative loss share wins (exact tie = draw, winner=-1)."
+    }
+  },
+  "observation_tensors": {
+    "unit_feats": {"shape": [200000, 40], "dtype": "float32"},
+    "slot_feats": {"shape": [128, 36], "note": "64 geographic summary cells for side 0 followed by 64 for side 1; model input uses slots_for_side(model_side) -> [64, 36]", "shape_for_model": [64, 36]},
+    "obj_feats": {"shape": [256, 16], "note": "16x16 evenly spaced NEUTRAL terrain candidate grid over X=[40,160]km, Y=[20,180]km (cell 8x10km). No task objectives encoded. cols: 0 x/200, 1 y/200, 2 elev, 3 slope, 4 rate, 5 exposure, 6 town, 7 prominence_m/100, 8 terrain_fav/3, 9 (x-100)/100, 10 (y-100)/100"},
+    "teacher": {"shape_at_default_K": [48, 8], "shape_formula": "rows = 2*cmdBudget, cols = 8", "note": "Reference budget teacher records for side 0 then side 1 (K*8 floats per side)."}
+  },
+  "budget_order_record": {
+    "width": 8,
+    "fields": ["apply (0/1, <0.5 ignored)", "src_x_km", "src_y_km", "radius_km (0=nearest single soldier within 6km, else circle radius; env clamps 0..8)", "duty_filter (0 Inf, 1 Armor, 2 Recon, 3 Command, 4 Support, 5 All)", "order_type (0 Move, 1 Hold, 2 ScoutMove, 3 Reserve/Rally, 4 Stop)", "dst_x_km", "dst_y_km"],
+    "hard_guarantees": [
+      "At most cmdBudget (K) command records executed per side per decision moment.",
+      "A single entity receives at most one command per decision moment (claimStamp serial deduplication).",
+      "scope_radii_km = [0.0, 0.4, 1.5, 4.0]"
+    ]
+  },
+  "model": {
+    "class": "fulda_ai.models.budget_policy.BudgetCommandModel",
+    "deploy_actor_parameters": 4282806,
+    "onnx_inputs": ["unit_feats", "slot_feats", "obj_feats", "state"],
+    "onnx_outputs": ["apply_logits", "src_logits", "dst_logits", "scope_logits", "duty_logits", "order_logits", "src_off", "dst_off", "value", "state_out"],
+    "state_dim": 2048,
+    "cand_half_norm": [0.02, 0.025],
+    "decode_note": "dst_x_km = cand_x_norm*200 + dst_off*4.0, dst_y_km = cand_y_norm*200 + dst_off*5.0 (src likewise). C# OnnxSlotPolicy implements identical decoding with state carried across decisions and reset on env reset."
+  },
+  "difficulty_tiers": {
+    "easy": "models_v2/fulda_policy_v2_easy.onnx",
+    "medium": "models_v2/fulda_policy_v2_medium.onnx",
+    "hard": "models_v2/fulda_policy_v2_hard.onnx",
+    "note": "Three distinct checkpoints selected by measured closed-loop strength; see results/v2_ppo_report.json for exact benchmark numbers."
+  }
+}
