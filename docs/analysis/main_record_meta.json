@@ -1,0 +1,25 @@
+{
+ "formation": "scenario",
+ "seed": 701,
+ "model_side": 0,
+ "opp_style": 1,
+ "decision_seconds": 600,
+ "max_seconds": 86400,
+ "n_steps": 144,
+ "final": {
+  "winner": 1,
+  "ticks": 86400,
+  "hours": 24.0,
+  "cumLosses": [
+   45345,
+   42549
+  ],
+  "finish_step": 143
+ },
+ "determinism": {
+  "checked": 144,
+  "mismatched": 0,
+  "max_abs_diff": 0.0
+ },
+ "wall_s": 326.9
+}

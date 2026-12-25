@@ -1,0 +1,30 @@
+{
+  "battle": {
+    "model_ckpt": "runs/flex_v3/ckpt_sp_final.pt",
+    "model_params": 4283192,
+    "formation": "scenario", "seed": 701, "model_side": 0,
+    "opponent": "script_teacher_style_1_aggressive",
+    "decision_seconds": 600, "game_hours": 24.0, "n_decision_steps": 144,
+    "winner": 1, "finish_reason": "time_cap_exchange_ratio",
+    "cum_losses_model": 45345, "cum_losses_teacher": 42549,
+    "model_loss_share": 0.516,
+    "final_alive_personnel": [54655, 57451],
+    "determinism_check": "144/144 steps bitwise identical (max_abs_diff=0.0); counterfactual replays diff=0.0"
+  },
+  "key_findings": [
+    "模型 144 步 3456 条指令全部 apply=1（用满 24 槽预算），类型构成 Attack 79.7% + Reserve 15.4% + ScoutMove 4.9%，Move/Hold/Stop 全程 0 条；无 Move->Attack 切换，阶段性体现在目标点选择与指令距离上",
+    "作用半径 93.3% 为 30km 集团档、6.7% 为 10km，0km 单兵微操档全程 0 条；duty 过滤偏向步兵(41.7%)/装甲(23.9%)/支援(27.3%)，从不用指挥与全部过滤",
+    "指令距离随战况呼吸：开局 12.9km -> 消耗高峰 T+9~12h 收缩到 8.7km -> 末期回升 12.2km；实质是恒定进攻强度+目标点远近调节",
+    "dst 目标格地形偏好极强：静态有利度 Cohen's d=+8.05、相对高差 d=+5.23、坡度 d=+4.28、暴露度 d=-1.45，通行速率 d=-0.17 无偏好；dst 到最近敌兵 4.34km vs 全部候选格 25.78km（部分为 Attack 语义的自然结果）",
+    "Top-512 路由聚焦前线：精读单位敌距均值 1.5km vs 总体 4.57km，46.5% 的步敌距均值<1km；超读步兵(60% vs 总体32%)与侦察(26% vs 8%)，几乎不读支援(6% vs 46%)",
+    "路由所属方构成随阶段翻转：前2h 己方占比仅 0.033（几乎全读敌军）-> T+8~14h 0.336 -> T+21h 后 0.637（读己方阵亡整编）",
+    "favCtrl 模型 82.6% 区间领先（峰值 12:4），但 T+15h 后对已瓦解敌军维持 77~82% Attack 不收手，交换比恶化到 0.18~0.52，T+20h 累计减员被反超，最终 45345:42549 输时间上限判定",
+    "反事实（同快照、1h 窗口）：T+4h 消耗高峰入口持续 Hold 使己方窗口减员 -14%（3403->2924）、交换比 0.948->0.981；T+1h/T+12h 干预效应 <=3%；单步干预普遍被模型下一步策略吸收"
+  ],
+  "files": {
+    "report": "模型决策逻辑分析报告.md",
+    "charts": ["01_decision_timeline.png", "02_terrain_preference.png", "03_routing_attention.png", "04_counterfactual.png"],
+    "data": ["main_steps.jsonl", "main_recs.npy", "main_record_meta.json", "candidates_summary.json", "counterfactual_cf.json", "counterfactual_cfp.json", "terrain_deltas.json"],
+    "scripts": ["battle_lib.py", "01_run_candidates.py", "02_main_record.py", "03_counterfactual.py", "04_charts.py"]
+  }
+}

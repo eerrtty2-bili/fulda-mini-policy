@@ -5,6 +5,10 @@
 > **只用 4.28M 参数的非 LLM 纯决策网络，指挥 20 万兵员在实时兵棋里对抗。**
 > 全量兵员输入、注意力自主取舍读取；单时刻指令硬上限**默认 5000、可在 1～5000 任意调整**（C# 环境硬截断），最细精确到**单个兵员**；支持进攻、守备、行军、侦察、后方集结、停止六类指令；支持标准战线、宽域分散、全图打散随机阵型。
 
+🎬 **深度解说复盘视频与决策逻辑分析报告**：
+- **[8分40秒中文配音战役复盘视频 replay_analysis_701.mp4](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/download/v3.0.0/replay_analysis_701.mp4)**（含自然中文语音讲解、同步字幕、双 800×800 大画面局部特写、反事实/地形/Top-512 路由图表拆解）
+- **[模型决策逻辑深度分析报告（仓库内直接阅读，含 4 张图表与反事实数据）](docs/analysis/模型决策逻辑分析报告.md)**
+
 🎬 **v3 实战回放视频（GitHub Release v3.0.0）**：
 - [模型互训产物在“全图打散”阵型下的实战 replay_flex_scrambled.mp4](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/download/v3.0.0/replay_flex_scrambled.mp4)
 - [512 提案槽模型在“宽域分散”阵型下的实战 replay_cmd5000.mp4](https://github.com/eerrtty2-bili/fulda-mini-policy/releases/download/v3.0.0/replay_cmd5000.mp4)
